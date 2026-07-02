@@ -1,0 +1,33 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+.vscode/*
+!.vscode/extensions.json
+
+# Dependencies & secrets
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Logs & temporary test runs
+*.log
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+
+# Raw API test outputs
+api-testing/automation/api-results.json
+api-testing/automation/api-test-results.csv
+
+# Playwright automation: generated on every run
+automation-playwright-js/reports/artifacts/
+automation-playwright-js/reports/html/
+automation-playwright-js/reports/html-chromium/
+automation-playwright-js/reports/html-firefox/
+automation-playwright-js/reports/results*.json
+automation-playwright-js/test-data/seed.json
