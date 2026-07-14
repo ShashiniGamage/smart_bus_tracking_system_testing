@@ -1,0 +1,155 @@
+﻿Scenario ID,Requirement ID,Module,Scenario Type,Test Scenario,Expected Result,Priority
+PTS-001,FR-001,Passenger Registration,Positive,Verify passenger registration using valid details,Passenger account should be created successfully,Medium
+PTS-002,FR-002,User Login,Positive,Verify login using valid registered user credentials,User should log in successfully,High
+PTS-003,FR-004,Role-Based Access,Positive,Verify access based on the assigned user role,Relevant role-based interface should be displayed,High
+PTS-004,FR-005,Driver Registration,Positive,Verify driver registration submission using valid details,Registration should be submitted for administrator approval,High
+PTS-005,FR-006,Passenger,Positive,Verify viewing available bus routes and trip information,Available routes and trip information should be displayed,Medium
+PTS-006,FR-007,Passenger,Positive,Verify searching for an available bus route or trip,Matching routes or trips should be displayed,Medium
+PTS-007,FR-008,Passenger,Positive,Verify selecting an available trip,Selected trip should be accepted successfully,Medium
+PTS-008,FR-009,Passenger,Positive,Verify selecting a preferred boarding stop,Selected boarding stop should be saved successfully,Medium
+PTS-009,FR-010,Passenger,Positive,Verify subscribing to a selected trip for tracking,Passenger should successfully subscribe to the selected trip,Medium
+PTS-010,FR-011,Passenger,Positive,Verify displaying the selected bus location on the live map,Bus location should be displayed on the map,Medium
+PTS-011,FR-012,Passenger,Positive,Verify displaying ETA for the selected boarding stop,Estimated arrival time should be displayed,Medium
+PTS-012,FR-014,Driver Login,Positive,Verify driver login using valid credentials,Driver should log in successfully,High
+PTS-013,FR-015,Driver,Positive,Verify accessing assigned bus and route information,Assigned bus and route information should be displayed,High
+PTS-014,FR-016,Trip Management,Positive,Verify starting an assigned trip,Trip status should be updated to active,High
+PTS-015,FR-019,Trip Management,Positive,Verify reporting a delay during an active trip,Trip delay should be reported successfully,High
+PTS-016,FR-020,Trip Management,Positive,Verify cancelling an active trip,Trip should be cancelled successfully,High
+PTS-017,FR-021,Trip Management,Positive,Verify completing an active trip,Trip should be marked as completed,High
+PTS-018,FR-022,Administrator Login,Positive,Verify administrator login using valid credentials,Administrator should log in successfully,High
+PTS-019,FR-023,Driver Management,Positive,Verify viewing registered driver details,Registered driver information should be displayed,High
+PTS-020,FR-024,Driver Management,Positive,Verify approving a pending driver registration,Driver registration status should be updated to approved,High
+PTS-021,FR-024,Driver Management,Positive,Verify rejecting a pending driver registration,Driver registration status should be updated to rejected,High
+PTS-022,FR-025,Route Management,Positive,Verify viewing submitted route information,Submitted route information should be displayed,Medium
+PTS-023,FR-026,Route Management,Positive,Verify approving a submitted route,Route status should be updated to approved,Medium
+PTS-024,FR-026,Route Management,Positive,Verify rejecting a submitted route,Route status should be updated to rejected,Medium
+PTS-025,FR-027,Trip Monitoring,Positive,Verify monitoring active trips,Active trip information should be displayed,High
+PTS-026,FR-017,Smartphone GPS,Positive,Verify capturing driver's smartphone location during an active trip with permission granted,Current GPS location should be captured successfully,High
+PTS-027,FR-028,GPS Data,Positive,Verify sending captured GPS coordinates to the backend,Latitude and longitude should be received by the backend,High
+PTS-028,FR-018,GPS Tracking,Positive,Verify updating bus location when new GPS coordinates are received,Bus location information should be updated,High
+PTS-029,FR-029,Passenger Tracking,Positive,Verify displaying real-time bus location updates to passengers,Updated bus location should appear on the tracking interface,High
+PTS-030,FR-030,ETA,Positive,Verify calculating ETA using available bus location and route information,Estimated arrival time should be calculated and displayed,High
+PTS-031,FR-031,ETA,Positive,Verify using timetable-based ETA when live GPS data is unavailable,Timetable-based ETA should be displayed,High
+PTS-032,FR-032,ETA,Positive,Verify resuming GPS-based ETA when valid GPS data becomes available,GPS-based ETA updates should resume,High
+PTS-033,FR-013;FR-033,Passenger Notifications,Positive,Verify notifying passengers when the bus approaches their selected boarding stop,Passenger should receive an approaching-bus notification,High
+PTS-034,FR-034,Passenger Notifications,Positive,Verify arrival notification when the bus is two stops away,Passenger should receive a two-stops-away notification,High
+PTS-035,FR-035,Passenger Notifications,Positive,Verify additional arrival notification when the bus is one stop away,Passenger should receive a one-stop-away notification,High
+PTS-036,FR-036,Passenger Notifications,Positive,Verify notifying passengers about a trip delay,Passenger should receive a delay notification,High
+PTS-037,FR-036,Passenger Notifications,Positive,Verify notifying passengers about a trip cancellation,Passenger should receive a cancellation notification,High
+PTS-038,FR-037,Trip Information,Positive,Verify maintaining trip information for passenger tracking and administrator monitoring,Relevant trip information should be available,High
+PTS-039,FR-038,Trip Status,Positive,Verify updating trip status when a driver starts delays cancels or completes a trip,Corresponding trip status should be updated correctly,High
+PTS-040,FR-039,Trip Information,Positive,Verify providing updated trip information to relevant users,Updated trip information should be available to relevant users,High
+PTS-041,FR-001,Passenger Registration,Positive,Verify email is saved in lowercase when registered with uppercase letters,Email should be stored in lowercase and login should work with any letter case,Medium
+PTS-042,FR-001,Passenger Registration,Positive,Verify registration with leading and trailing spaces around the email,Spaces should be trimmed and registration should succeed,Medium
+PTS-043,FR-001,Passenger Registration,Positive,Verify password is stored as a hash and not as plain text,"Database should contain a bcrypt hash, not the entered password",Medium
+PTS-044,FR-005,Driver Registration,Positive,Verify driver account is created with pending status,Driver status should be pending until admin approval,High
+PTS-045,FR-014,Driver Login,Positive,Verify driver can log in after admin approves the registration,Driver login should succeed and driver dashboard should be displayed,High
+PTS-046,FR-015,Driver,Positive,Verify driver can submit a new route with multiple stops and offset minutes,Route should be submitted with status pending,High
+PTS-047,FR-026,Route Management,Positive,Verify admin can approve a pending route submitted by a driver,Route status should change to approved and become searchable by passengers,Medium
+PTS-048,FR-016,Trip Management,Positive,Verify driver can create a schedule for an approved route with departure time and days,Schedule should be created and displayed in the driver dashboard,High
+PTS-049,FR-007,Route Search,Positive,Verify route search is case-insensitive for origin and destination,Matching trips should be displayed regardless of letter case,Medium
+PTS-050,FR-010,Trip Subscription,Positive,Verify subscribing to a different trip replaces the previous active subscription,Only the latest trip subscription should remain active,High
+PTS-051,FR-010,Trip Subscription,Positive,Verify passenger can stop tracking an active subscription,Subscription should be deactivated and tracking should stop,High
+PTS-052,FR-019,Trip Management,Positive,Verify driver can report a delay with a reason and extra minutes,Trip status should change to delayed and the delay should be shown to passengers,High
+PTS-053,FR-021,Trip Management,Positive,Verify passengers receive a trip completed message when the driver ends the trip,Passenger tracking page should show the trip completed message,High
+PTS-054,FR-023,Driver Management,Positive,Verify admin sees the full list of drivers with status and registration date,All registered drivers should be listed newest first,High
+PTS-055,FR-027,Trip Monitoring,Positive,Verify admin can view today's delayed and cancelled trips,Delayed and cancelled trips of the current day should be displayed,High
+PTS-056,FR-002,User Login,Positive,Verify protected profile data is returned for a logged-in user,Profile should be displayed without the password field,High
+PTS-057,FR-015,Driver,Positive,Verify driver can register a bus with a unique bus number,Bus should be saved and displayed in the driver dashboard,High
+PTS-058,FR-017;FR-028;FR-029,Real-Time GPS Tracking,Positive,Verify end-to-end real-time GPS tracking using the driver's smartphone during an active trip,Driver's smartphone location should be captured automatically and sent to the backend; passenger live map should display the updated bus location,High
+NTS-001,FR-001,Passenger Registration,Negative,Verify registration with empty required fields,Required field validation messages should be displayed,Medium
+NTS-002,FR-001,Passenger Registration,Negative,Verify registration with an invalid email address,Invalid email address should be rejected,Medium
+NTS-003,FR-001,Passenger Registration,Negative,Verify registration using an already registered email address,Duplicate registration should be prevented,Medium
+NTS-004,FR-003,User Login,Negative,Verify login using an incorrect password,Login should fail and an appropriate error message should be displayed,High
+NTS-005,FR-003,User Login,Negative,Verify login using an unregistered email address,Login should fail and an appropriate error message should be displayed,High
+NTS-006,FR-003,User Login,Negative,Verify login with empty email and password fields,Required field validation messages should be displayed,High
+NTS-007,FR-005,Driver Registration,Negative,Verify driver registration with missing required information,Validation messages should be displayed,High
+NTS-008,FR-005,Driver Registration,Negative,Verify driver registration using invalid information,Invalid information should be rejected,High
+NTS-009,FR-007,Route Search,Negative,Verify searching for a route that does not exist,A suitable no-results message should be displayed,Medium
+NTS-010,FR-007,Route Search,Negative,Verify searching with empty search criteria,Application should handle empty input without errors,Medium
+NTS-011,FR-008,Trip Selection,Negative,Verify selecting a trip that is no longer available,Unavailable trip should not be selected,High
+NTS-012,FR-009,Boarding Stop,Negative,Verify proceeding without selecting a required boarding stop,Application should request boarding stop selection,Medium
+NTS-013,FR-010,Trip Subscription,Negative,Verify subscribing to an unavailable or invalid trip,Subscription should not be completed,High
+NTS-014,FR-003,Driver Login,Negative,Verify driver login using incorrect credentials,Driver login should fail,High
+NTS-015,FR-016,Trip Management,Negative,Verify starting a trip that is not assigned to the driver,Trip should not be started,High
+NTS-016,FR-019,Trip Management,Negative,Verify reporting a delay when no active trip exists,Delay operation should not be completed,High
+NTS-017,FR-020,Trip Management,Negative,Verify cancelling a trip that is already completed,Completed trip should not be cancelled,High
+NTS-018,FR-021,Trip Management,Negative,Verify completing a trip that has not been started,Trip should not be marked as completed,High
+NTS-019,FR-003,Administrator Login,Negative,Verify administrator login using incorrect credentials,Administrator login should fail,High
+NTS-020,FR-024,Driver Management,Negative,Verify approving a driver registration that has already been processed,Invalid status update should be prevented,High
+NTS-021,FR-026,Route Management,Negative,Verify approving a route that has already been processed,Invalid status update should be prevented,Medium
+NTS-022,FR-017,Smartphone GPS,Negative,Verify GPS tracking when driver denies browser location permission,GPS location should not be captured and unavailable location should be handled,High
+NTS-023,FR-017,Smartphone GPS,Negative,Verify GPS tracking when device location services are disabled,GPS location should not be captured,High
+NTS-024,FR-028,GPS Data,Negative,Verify handling invalid or unavailable GPS coordinates,Invalid coordinates should not be used for location updates,High
+NTS-025,FR-018,GPS Tracking,Negative,Verify handling GPS updates when location data is unavailable,Missing location updates should be handled without displaying invalid coordinates,High
+NTS-026,FR-030;FR-031,ETA,Negative,Verify ETA availability when live GPS data is unavailable,Supported timetable-based ETA fallback should be used,High
+NTS-027,FR-033;FR-034;FR-035,Passenger Notifications,Negative,Verify arrival notifications when passenger has not subscribed to the trip,Arrival notifications should not be sent to an unsubscribed passenger,High
+NTS-028,FR-036,Passenger Notifications,Negative,Verify delay notification handling when no active trip exists,Invalid delay notification should not be generated,High
+NTS-029,FR-036,Passenger Notifications,Negative,Verify cancellation notification handling when no trip cancellation has occurred,Incorrect cancellation notification should not be generated,High
+NTS-030,FR-003,User Login,Negative,Verify a pending driver cannot log in,Login should be blocked with a pending approval message,High
+NTS-031,FR-003,User Login,Negative,Verify a rejected driver cannot log in,Login should be blocked with a rejected account message,High
+NTS-032,FR-001,Passenger Registration,Negative,Verify registration with a password shorter than the required length,Registration should be rejected with a password validation message,Medium
+NTS-033,FR-001,Passenger Registration,Negative,Verify registration with a password longer than the allowed length,Registration should be rejected with a password validation message,Medium
+NTS-034,FR-001,Passenger Registration,Negative,Verify registration with an email missing the domain dot (abc@mail),Invalid email should be rejected,Medium
+NTS-035,FR-001,Passenger Registration,Negative,Verify registration with an email containing spaces,Invalid email should be rejected,Medium
+NTS-036,FR-001,Passenger Registration,Negative,Verify registration with a name containing only spaces,Name required validation should be displayed,Medium
+NTS-037,FR-001,Passenger Registration,Negative,Verify registration when the email differs only by letter case from an existing user,Duplicate registration should be prevented,Medium
+NTS-038,FR-005,Driver Registration,Negative,Verify registration with an invalid phone number format,Invalid phone number should be rejected,Medium
+NTS-039,FR-015,Driver,Negative,Verify registering a bus with a bus number that already exists,Duplicate bus number should be rejected,Medium
+NTS-040,FR-015,Driver,Negative,Verify submitting a route without stops,Route submission should be rejected with a validation message,Medium
+NTS-041,FR-015,Driver,Negative,Verify submitting a route stop without a name or offset minutes,Stop validation message should be displayed and the route should not be saved,Medium
+NTS-042,FR-016,Trip Management,Negative,Verify creating a schedule for a route that is not approved,Schedule creation should be rejected,Medium
+NTS-043,FR-016,Trip Management,Negative,Verify creating a schedule before registering a bus,Driver should be asked to register a bus first,Medium
+NTS-044,FR-016,Trip Management,Negative,Verify starting a second trip while another trip is active,Driver should be asked to end the current trip first,High
+NTS-045,FR-019,Trip Management,Negative,Verify reporting a delay without a reason,Reason required validation should be displayed,Medium
+NTS-046,FR-010,Trip Subscription,Negative,Verify unsubscribing from a trip that is not subscribed,Subscription not found message should be displayed,High
+NTS-047,FR-024,Driver Management,Negative,Verify admin sending an invalid status value for a driver,Invalid status should be rejected,High
+NTS-048,FR-026,Route Management,Negative,Verify admin sending an invalid status value for a route,Invalid status should be rejected,High
+NTS-049,FR-024,Driver Management,Negative,Verify updating the status of a user who is not a driver,User should not be updated and driver not found message should be displayed,High
+NTS-050,FR-028,GPS Data,Negative,Verify GPS update with accuracy worse than 150 metres,Location fix should be ignored and the previous position retained,High
+NTS-051,FR-028,GPS Data,Negative,Verify GPS update with an unrealistic speed above 140 km/h,Speed should be ignored and ETA should not be distorted,High
+NTS-052,FR-028,GPS Data,Negative,Verify GPS update sent by a driver for a trip owned by another driver,Update should be rejected with trip not found,High
+NTS-053,FR-004,Role-Based Access,Negative,Verify admin role cannot be selected during self-registration,Account should be created as passenger and administrator role should not be available for self-selection,High
+STS-001,FR-004,Authorization,Security,Verify a passenger cannot access admin API endpoints,Access should be denied with 403,High
+STS-002,FR-004,Authorization,Security,Verify a passenger cannot access driver API endpoints,Access should be denied with 403,High
+STS-003,FR-004,Authorization,Security,Verify a driver cannot access admin API endpoints,Access should be denied with 403,High
+STS-004,FR-004,Authorization,Security,Verify protected pages cannot be opened without logging in,User should be redirected to the login page,High
+STS-005,FR-002,Authentication,Security,Verify API access with a missing token,"401 not authorized, no token should be returned",High
+STS-006,FR-002,Authentication,Security,Verify API access with an invalid or tampered token,"401 not authorized, token failed should be returned",High
+STS-007,FR-002,Authentication,Security,Verify API access with an expired token,401 should be returned and the user should log in again,High
+STS-008,FR-004,Authorization,Security,"Verify a driver cannot end, delay or cancel another driver's trip",Request should be rejected with trip not found,High
+STS-009,FR-003,Authentication,Security,Verify login with a SQL injection string in the email and password fields,Login should fail and the database should not be affected,Medium
+STS-010,NFR,Input Security,Security,Verify script tags in the name field are not executed when displayed,Script should be shown as text and not executed,Medium
+STS-011,FR-003,Authentication,Security,Verify error message does not reveal whether the email or the password was wrong,Generic invalid email or password message should be displayed,Medium
+STS-012,NFR,Data Protection,Security,Verify server errors do not expose database error details to the client,Generic server error message should be returned,Medium
+STS-013,NFR,Data Protection,Security,Verify the password hash is never returned in login or profile responses,Responses should not contain the password field,High
+BTS-001,FR-001,Passenger Registration,Boundary,"Verify password length boundaries (7, 8, 9 characters)",Accept or reject according to the confirmed password rule,High
+BTS-002,FR-001,Passenger Registration,Boundary,"Verify email length boundaries (maximum-1, maximum, maximum+1)",Emails up to the maximum are accepted; longer emails are rejected without truncation,High
+BTS-003,FR-001,Passenger Registration,Boundary,"Verify name length boundaries (0, 1, 100, 101 characters)",Names up to 100 are accepted; 101 is rejected,High
+BTS-004,FR-005,Driver Registration,Boundary,"Verify phone number length boundaries (19, 20, 21 characters)",Values above the limit should be rejected,Medium
+BTS-005,FR-015,Driver,Boundary,"Verify bus capacity boundaries (-1, 0, 1)",Negative and zero capacity should be rejected,Medium
+BTS-006,FR-015,Driver,Boundary,"Verify stop offset minutes boundaries (-1, 0, 1)",Negative offset should be rejected,Medium
+BTS-007,FR-019,Trip Management,Boundary,"Verify delay extra minutes boundaries (-1, 0, 599, 600, 601)",Values should stay within 0 to 600 minutes,High
+BTS-008,FR-028,GPS Data,Boundary,"Verify latitude and longitude boundaries (+-90, +-180 and beyond)",Out-of-range coordinates should be rejected,High
+BTS-009,FR-028,GPS Data,Boundary,"Verify GPS accuracy boundaries (149, 150, 151 metres)",Fixes above 150 metres should be ignored,High
+BTS-010,FR-016,Trip Management,Boundary,"Verify schedule departure time boundaries (00:00, 23:59, 24:00)",Invalid times should be rejected,High
+EPA-001,FR-001,Passenger Registration,Equivalence Partitioning Analysis,Email address classes: valid format; invalid format; missing email; duplicate email (case-insensitive).,"Valid unique email should be accepted; invalid, missing, or duplicate email should be rejected with validation.",High
+EPA-002,FR-001,Passenger Registration,Equivalence Partitioning Analysis,Password classes: valid length (8–64 characters); too short (<8); too long (>64); empty.,Only passwords within the accepted length range should be accepted; other classes should be rejected.,High
+EPA-003,FR-001,Passenger Registration,Equivalence Partitioning Analysis,Name classes: non-empty valid name; empty name; whitespace-only name; over maximum length.,"Valid names should be accepted; empty, whitespace-only, or over-limit names should be rejected.",Medium
+EPA-004,FR-002; FR-003,User Login,Equivalence Partitioning Analysis,Credential classes: valid registered credentials; incorrect password; unregistered email; missing email/password.,Valid credentials should log in; invalid or incomplete credentials should be rejected with an appropriate message.,High
+EPA-005,FR-004,Role-Based Access,Equivalence Partitioning Analysis,User role classes: Passenger; Driver; Administrator; missing or unsupported role.,Each valid role should receive its permitted access; missing or unsupported roles should not gain access.,High
+EPA-006,FR-005,Driver Registration,Equivalence Partitioning Analysis,Driver registration classes: valid details; invalid phone format; missing required details; pending/rejected/approved status.,Valid registration should be submitted; invalid details rejected; login/access should follow approval status.,High
+EPA-007,FR-007; FR-008,Route Search and Trip Selection,Equivalence Partitioning Analysis,Search result classes: matching available trip; no matching trip; unavailable trip; empty search input.,Available matching trips should be shown and selectable; unavailable/no-match/empty cases should be handled appropriately.,High
+EPA-008,FR-010,Trip Subscription,Equivalence Partitioning Analysis,Subscription classes: valid available trip; already active subscription; unsubscribed trip; invalid trip identifier.,Valid subscription should activate tracking; invalid or absent subscription actions should be handled with a suitable response.,High
+EPA-009,FR-028; FR-030; FR-031; FR-032,GPS Tracking and ETA,Equivalence Partitioning Analysis,GPS data classes: valid fresh accurate coordinates; invalid/out-of-range coordinates; stale or unavailable GPS; GPS restored.,Valid GPS should update location and GPS ETA; invalid/unavailable data should be ignored or use timetable ETA; restored GPS should resume GPS ETA.,High
+EPA-010,FR-033; FR-034; FR-035; FR-036,Passenger Notifications,Equivalence Partitioning Analysis,Notification event classes: approaching (two stops away); one stop away; delay; cancellation; passenger not subscribed.,Relevant subscribed passengers should receive appropriate notifications; unrelated or unsubscribed passengers should not receive them.,High
+EPA-011,FR-016; FR-019; FR-020; FR-021; FR-038,Trip Management,Equivalence Partitioning Analysis,Trip state classes: scheduled/not started; active; delayed; cancelled; completed.,Actions and status transitions should be allowed only for valid trip states; invalid transitions should be rejected.,High
+EPA-012,FR-023; FR-024; FR-025; FR-026,Administrator Management,Equivalence Partitioning Analysis,Approval classes: pending driver/route; already approved; rejected; invalid entity/status.,Pending items should be processed as permitted; invalid or already processed items should be handled without unintended changes.,Medium
+ETS-001,FR-031,ETA,Edge Case,Verify ETA when the driver stops sending GPS in the middle of a trip,Timetable-based ETA should be used until valid GPS resumes,High
+ETS-002,FR-032,ETA,Edge Case,Verify ETA returns to GPS-based calculation after GPS signal is restored,GPS-based ETA should resume,High
+ETS-003,FR-029,Passenger Tracking,Edge Case,Verify two passengers tracking the same trip see the same bus position,Both passengers should see consistent real-time position,High
+ETS-004,FR-029,Passenger Tracking,Edge Case,Verify tracking page behaviour after losing and regaining internet connection,Live updates should resume after reconnecting,High
+ETS-005,FR-006,Passenger,Edge Case,Verify trip list when no approved routes or active trips exist,Friendly empty state message should be displayed,Medium
+ETS-006,NFR,Responsive UI,Edge Case,"Verify login, register and dashboards on mobile screen widths",Layouts should remain usable without horizontal scrolling,Medium
+ETS-007,NFR,Performance,Edge Case,Verify live location updates are displayed within a few seconds of a GPS update,Updated bus position should appear within the accepted response time,High
+ETS-008,FR-003,Authentication,Edge Case,Verify login behavior after multiple failed login attempts,Invalid login attempts should be handled and valid credentials should allow login,Medium

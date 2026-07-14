@@ -1,0 +1,50 @@
+﻿Requirement ID,Module,Requirement Summary,Priority,Scenario IDs,Test Case IDs,Coverage Status,Execution Status,Linked Bug IDs,Evidence / Notes
+FR-001,Passenger Registration,Register passenger account with valid details,High,PTS-001;PTS-041;PTS-042;PTS-043;NTS-001;NTS-002;NTS-003;NTS-032;NTS-033;NTS-034;NTS-035;NTS-036;NTS-037;BTS-001;BTS-002;BTS-003;EPA-001;EPA-002;EPA-003,TC-BTS-001;TC-BTS-002;TC-BTS-003;TC-EDGE-008;TC-001;TC-002;TC-003;TC-004;TC-005;TC-006;TC-007;TC-008;TC-009;TC-010;TC-011;TC-012;TC-NEG-001;TC-NEG-002;TC-NEG-003;TC-NEG-004;TC-NEG-035;TC-NEG-036;TC-NEG-037;TC-NEG-038;TC-NEG-039;TC-POS-001;TC-POS-041;TC-POS-042;TC-POS-043,Partial,Pass,,Email normalization & bcrypt hash verified
+FR-002,User Login,Authenticate registered user and return session/profile,High,PTS-002;PTS-056;STS-005;STS-006;STS-007;EPA-004,TC-013;TC-014;TC-015;TC-016;TC-017;TC-POS-002;TC-POS-056,Covered,Pass,,Profile edit option missing on UI
+FR-003,Authentication,Validate login credentials and display error for invalid credentials,High,NTS-004;NTS-005;NTS-006;NTS-014;NTS-019;NTS-030;NTS-031;STS-009;STS-011;EPA-004;ETS-008,TC-013;TC-014;TC-015;TC-016;TC-017;TC-018;TC-019;TC-020;TC-021;TC-NEG-005;TC-NEG-006;TC-NEG-017;TC-NEG-033;TC-NEG-034,Partial,Pass,,Synced with FR document
+FR-004,Role-Based Access,Restrict routes/actions and block admin self-registration,High,PTS-003;NTS-053;STS-001;STS-002;STS-003;STS-004;STS-008;EPA-005,TC-NEG-022;TC-POS-003;TC-SEC-001;TC-SEC-002;TC-SEC-003;TC-SEC-004;TC-SEC-005;TC-SEC-006;TC-SEC-007;TC-SEC-008;TC-SEC-009,Covered,Pass,,TC-SEC-008 verified as Pass; admin role still selectable in registration dropdown
+FR-005,Driver Registration,Submit driver registration for admin approval,High,PTS-004;PTS-044;NTS-007;NTS-008;NTS-038;BTS-004;EPA-006,TC-BTS-004;TC-022;TC-023;TC-024;TC-025;TC-026;TC-027;TC-028;TC-029;TC-030;TC-031;TC-NEG-007;TC-NEG-008;TC-NEG-009;TC-NEG-010;TC-NEG-011;TC-NEG-018;TC-NEG-019;TC-NEG-020;TC-NEG-021;TC-POS-004;TC-POS-044,Partial,Fail,../bug-reports/BUG-001.md;../bug-reports/BUG-002.md,"Pending status verified; TC-NEG-008, TC-NEG-010, and TC-027 failed"
+FR-006,Route Viewing,View approved bus routes and stops,Medium,PTS-005;ETS-005,TC-EDGE-005;TC-NEG-023;TC-NEG-024;TC-POS-005,Covered,Pass,,
+FR-007,Route Search,Search routes by origin and destination (case-insensitive),Medium,PTS-006;PTS-049;NTS-009;NTS-010;EPA-007,TC-032;TC-033;TC-034;TC-035;TC-NEG-012;TC-NEG-013;TC-NEG-025;TC-NEG-026;TC-POS-006;TC-POS-049,Covered,Pass,,Verify TC-POS-006 screenshot size
+FR-008,Trip Selection,Select an available trip,Medium,PTS-007;NTS-011;EPA-007,TC-032;TC-033;TC-034;TC-035;TC-NEG-014;TC-POS-007,Covered,Pass,,
+FR-009,Boarding Stop,Select preferred boarding stop along route,Medium,PTS-008;NTS-012,TC-040;TC-041;TC-042;TC-043;TC-NEG-015;TC-POS-008,Covered,Pass,,
+FR-010,Trip Subscription,Subscribe/replace/stop tracking active trip,High,PTS-009;PTS-050;PTS-051;NTS-013;NTS-046;EPA-008,TC-036;TC-037;TC-038;TC-039;TC-NEG-016;TC-NEG-047;TC-POS-009;TC-POS-050;TC-POS-051,Covered,Pass,,Verify TC-POS-009 screenshot size
+FR-011,Live Map Tracking,Display active bus location on map,High,PTS-010,TC-POS-010,Covered,Pass,,
+FR-012,ETA Display,Show ETA for selected boarding stop,High,PTS-011,TC-POS-011,Covered,Pass,,Verify TC-POS-011 screenshot size
+FR-013,Passenger,"The system shall provide passengers with relevant trip notifications, including arrival, delay, and cancellation updates.",To Confirm,PTS-033,TC-POS-033,Covered,Pass,,
+FR-014,Driver,The system shall allow registered drivers to log in using valid credentials.,High,PTS-012;PTS-045,TC-POS-012;TC-POS-045,Covered,Pass,,
+FR-015,Driver,The system shall allow drivers to access their assigned bus and route information.,High,PTS-013;PTS-046;PTS-057;NTS-039;NTS-040;NTS-041;BTS-005;BTS-006,TC-BTS-005;TC-BTS-006;TC-NEG-040;TC-NEG-041;TC-NEG-042;TC-POS-013;TC-POS-046;TC-POS-057,Covered,Fail,../bug-reports/BUG-003.md,TC-BTS-005 failed for -1 and 0 capacity
+FR-016,Driver,The system shall allow drivers to start a trip.,High,PTS-014;PTS-048;NTS-015;NTS-042;NTS-043;NTS-044;BTS-010;EPA-011,TC-BTS-010;TC-049;TC-NEG-043;TC-NEG-044;TC-NEG-045;TC-POS-014;TC-POS-048,Covered,Pass,,
+FR-017,Driver,The system shall allow drivers to share their current GPS location using the browser Geolocation API on their smartphones during an active trip.,High,PTS-026;PTS-058;NTS-022;NTS-023,TC-POS-026;TC-POS-058,Covered,Pass,,Requires real mobile browser geolocation
+FR-018,Driver,The system shall update bus location information when new GPS coordinates are received.,High,PTS-028;NTS-025,TC-POS-028,Covered,Pass,,
+FR-019,Driver,The system shall allow drivers to report trip delays.,High,PTS-015;PTS-052;NTS-016;NTS-045;BTS-007;EPA-011,TC-BTS-007;TC-050;TC-NEG-046;TC-POS-015;TC-POS-052,Covered,Pass,,
+FR-020,Driver,The system shall allow drivers to cancel an active trip.,High,PTS-016;NTS-017;EPA-011,TC-051;TC-POS-016,Covered,Pass,,
+FR-021,Driver,The system shall allow drivers to complete and end a trip.,High,PTS-017;PTS-053;NTS-018;EPA-011,TC-052;TC-POS-017;TC-POS-053,Covered,Pass,,
+FR-022,Administrator,The system shall allow administrators to log in through the administrator login page.,Medium,PTS-018,TC-POS-018,Covered,Pass,,
+FR-023,Administrator,The system shall allow administrators to view registered driver details.,Medium,PTS-019;PTS-054;EPA-012,TC-054;TC-055;TC-POS-019;TC-POS-054,Covered,Pass,,
+FR-024,Administrator,The system shall allow administrators to approve or reject driver registrations.,High,PTS-020;PTS-021;NTS-020;NTS-047;NTS-049;EPA-012,TC-056;TC-NEG-048;TC-NEG-050;TC-POS-020;TC-POS-021,Covered,Pass,,
+FR-025,Administrator,The system shall allow administrators to view submitted route information.,Medium,PTS-022;EPA-012,TC-057;TC-POS-022,Covered,Pass,,
+FR-026,Administrator,The system shall allow administrators to approve or reject submitted routes.,High,PTS-023;PTS-024;PTS-047;NTS-021;NTS-048;EPA-012,TC-058;TC-059;TC-060;TC-061;TC-062;TC-NEG-049;TC-POS-023;TC-POS-024;TC-POS-047,Covered,Pass,,
+FR-027,Administrator,The system shall allow administrators to monitor active trips.,Medium,PTS-025;PTS-055,TC-POS-025;TC-POS-055,Covered,Pass,,
+FR-028,GPS Tracking and ETA,The system shall receive GPS coordinates (latitude and longitude) captured through the driver's smartphone using the browser Geolocation API during an active trip.,High,PTS-027;PTS-058;NTS-024;NTS-050;NTS-051;NTS-052;BTS-008;BTS-009;EPA-009,TC-BTS-008;TC-BTS-009;TC-NEG-051;TC-POS-027;TC-POS-058,Covered,Pass,,
+FR-029,GPS Tracking and ETA,The system shall provide real-time bus location updates to passengers through the tracking interface.,High,PTS-029;PTS-058;ETS-003;ETS-004,TC-EDGE-003;TC-EDGE-004;TC-POS-029;TC-POS-058,Covered,Pass,,
+FR-030,GPS Tracking and ETA,The system shall calculate estimated arrival times using available bus location and route information.,High,PTS-030;NTS-026;EPA-009,TC-NEG-029;TC-POS-030,Covered,Pass,,
+FR-031,GPS Tracking and ETA,The system shall use timetable-based ETA information when live GPS location data is unavailable.,High,PTS-031;NTS-026;EPA-009;ETS-001,TC-EDGE-001;TC-NEG-029;TC-POS-031,Covered,Pass,,
+FR-032,GPS Tracking and ETA,The system shall resume GPS-based ETA updates when valid GPS location data becomes available again.,Medium,PTS-032;EPA-009;ETS-002,TC-EDGE-002;TC-POS-032,Covered,Pass,,
+FR-033,Notification,The system shall notify passengers when the bus is approaching their selected boarding stop.,To Confirm,PTS-033;NTS-027;EPA-010,TC-044;TC-NEG-030;TC-POS-033,Covered,Pass,,
+FR-034,Notification,The system shall provide an arrival notification when the bus is two stops away from the selected boarding stop.,Medium,PTS-034;NTS-027;EPA-010,TC-045;TC-NEG-030;TC-POS-034,Covered,Pass,,
+FR-035,Notification,The system shall provide an additional arrival notification when the bus is one stop away from the selected boarding stop.,High,PTS-035;NTS-027;EPA-010,TC-046;TC-NEG-030;TC-POS-035,Covered,Pass,,
+FR-036,Notification,The system shall notify passengers about relevant trip delays and cancellations.,High,PTS-036;PTS-037;NTS-028;NTS-029;EPA-010,TC-047;TC-048;TC-NEG-031;TC-NEG-032;TC-POS-036;TC-POS-037,Covered,Pass,,
+FR-037,Trip Management,The system shall maintain trip information for passenger tracking and administrator monitoring.,High,PTS-038,TC-POS-038,Covered,Pass,,
+FR-038,Trip Management,"The system shall update trip status when a driver starts, delays, cancels, or completes a trip.",Medium,PTS-039;EPA-011,TC-053;TC-POS-039,Covered,Pass,,
+FR-039,Trip Management,The system shall provide updated trip information to relevant users.,Medium,PTS-040,TC-POS-040,Covered,Pass,,
+REQ-GPS-004,Live Tracking,Not defined in requirement documents,To Confirm,,TC-NEG-027,Covered,Pass,,
+REQ-GPS-005,Live Tracking,Not defined in requirement documents,To Confirm,,TC-NEG-028,Covered,Pass,,
+REQ-GPS-006,GPS Tracking,Not defined in requirement documents,To Confirm,,TC-NEG-052,Covered,Pass,,
+REQ-GPS-007,GPS Tracking,Not defined in requirement documents,To Confirm,,TC-NEG-053,Covered,Pass,,
+REQ-GPS-008,GPS Tracking,Not defined in requirement documents,To Confirm,,TC-NEG-054,Covered,Pass,,
+SEC-REQ-010,Authentication,Not defined in requirement documents,To Confirm,,TC-SEC-010,Covered,Pass,,
+SEC-REQ-011,Authentication,Not defined in requirement documents,To Confirm,,TC-SEC-011,Covered,Pass,,
+SEC-REQ-012,Authentication,Not defined in requirement documents,To Confirm,,TC-SEC-012,Covered,Pass,,
+SEC-REQ-013,Authentication,Not defined in requirement documents,To Confirm,,TC-SEC-013,Covered,Pass,,
+NFR,Unassigned,Requirement summary requires confirmation,To Confirm,STS-010;STS-012;STS-013;ETS-006;ETS-007,TC-EDGE-006;TC-EDGE-007,Covered,Pass,,Requirement summary requires confirmation

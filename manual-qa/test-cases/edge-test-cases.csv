@@ -1,0 +1,9 @@
+Test Case ID,Scenario ID,FR ID,Module,Test Scenario,Expected Result,Actual Result,Status,Priority
+TC-EDGE-001,ETS-001,FR-031,ETA,Verify ETA when the driver stops sending GPS in the middle of a trip,Timetable-based ETA should be used until valid GPS resumes,Timetable-based ETA displayed,Pass,High
+TC-EDGE-002,ETS-002,FR-032,ETA,Verify ETA returns to GPS-based calculation after GPS signal is restored,GPS-based ETA should resume,GPS-based ETA resumed,Pass,High
+TC-EDGE-003,ETS-003,FR-029,Passenger Tracking,Verify two passengers tracking the same trip see the same bus position,Both passengers should see consistent real-time position,Both passengers displayed the same real-time bus position,Pass,High
+TC-EDGE-004,ETS-004,FR-029,Passenger Tracking,Verify tracking page behaviour after losing and regaining internet connection,Live updates should resume after reconnecting,Live updates resumed after internet reconnection,Pass,High
+TC-EDGE-005,ETS-005,FR-006,Passenger,Verify trip list when no approved routes or active trips exist,Friendly empty state message should be displayed,No buses message displayed,Pass,Medium
+TC-EDGE-006,ETS-006,NFR,Responsive UI,Verify login register and dashboards on mobile screen widths,Layouts should remain usable without horizontal scrolling,Login register and dashboards were usable without horizontal scrolling,Pass,Medium
+TC-EDGE-007,ETS-007,NFR,Performance,Verify live location updates are displayed within a few seconds of a GPS update,Updated bus position should appear within the accepted response time,Updated bus position appeared within a few seconds,Pass,High
+TC-EDGE-008,ETS-008,FR-001,Authentication,Verify login behavior after multiple failed login attempts,Invalid login attempts should be handled and valid credentials should allow login,Invalid password message displayed for failed attempts and valid login successfully reached the dashboard,Pass,Medium
