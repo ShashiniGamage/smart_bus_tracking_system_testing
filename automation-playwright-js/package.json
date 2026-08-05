@@ -1,0 +1,30 @@
+{
+  "name": "smartbus-playwright-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright (JavaScript) E2E + API automation for the Smart Bus Tracking System",
+  "scripts": {
+    "install:browsers": "playwright install chromium firefox",
+    "setup-db": "node scripts/setup-db.js",
+    "pretest": "node scripts/setup-db.js",
+    "test": "node scripts/run-all.js",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:auth": "playwright test tests/auth.spec.js",
+    "report": "playwright show-report reports/html-chromium",
+    "test:chromium": "playwright test --project=chromium",
+    "pretest:chromium": "node scripts/setup-db.js",
+    "test:firefox": "playwright test --project=firefox",
+    "pretest:firefox": "node scripts/setup-db.js",
+    "report:firefox": "playwright show-report reports/html-firefox"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^16.4.5",
+    "mysql2": "^3.14.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}
