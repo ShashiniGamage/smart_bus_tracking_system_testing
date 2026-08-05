@@ -1,0 +1,97 @@
+name: Playwright Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: ci_password
+      DB_NAME: lankabus_test_db
+      JWT_SECRET: ci-test-secret
+      TEST_PORT: 5055
+
+    steps:
+      - name: Checkout QA repository
+        uses: actions/checkout@v6
+        with:
+          path: qa
+
+      - name: Checkout application repository
+        uses: actions/checkout@v6
+        with:
+          repository: ShashiniGamage/SmartBus_Tracking_System
+          path: SmartBus_Tracking_System
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Start MySQL Server
+        uses: shogo82148/actions-setup-mysql@v1
+        with:
+          mysql-version: "8.4"
+          root-password: ci_password
+          
+      - name: Warm up MySQL login
+        run: mysql --host=127.0.0.1 --port=3306 --user=root --password=ci_password --ssl-mode=REQUIRED -e "SELECT 1"
+
+      - name: Install backend
+        working-directory: SmartBus_Tracking_System/backend
+        run: npm install
+
+      - name: Install frontend
+        working-directory: SmartBus_Tracking_System/frontend
+        run: npm install
+
+      - name: Build frontend
+        working-directory: SmartBus_Tracking_System/frontend
+        run: npm run build
+
+      - name: Install test dependencies
+        working-directory: qa/automation-playwright-js
+        run: npm ci
+
+      - name: Install browser
+        working-directory: qa/automation-playwright-js
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Prepare test database
+        working-directory: qa/automation-playwright-js
+        run: npm run setup-db
+
+      - name: Run tests
+        working-directory: qa/automation-playwright-js
+        env:
+          REPORT_NAME: ${{ matrix.browser }}
+        run: npx playwright test --project=${{ matrix.browser }} --grep-invert "Known bugs"
+
+      - name: Run known bug tests (expected to fail)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        working-directory: qa/automation-playwright-js
+        env:
+          REPORT_NAME: ${{ matrix.browser }}-known-bugs
+        run: npx playwright test --project=${{ matrix.browser }} --grep "Known bugs"
+
+      - name: Upload reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: playwright-report-${{ matrix.browser }}
+          path: qa/automation-playwright-js/reports/html-${{ matrix.browser }}*
