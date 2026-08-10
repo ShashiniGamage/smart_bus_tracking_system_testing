@@ -1,0 +1,31 @@
+﻿Bug ID,Title,Test Case ID,Module / Table,Severity,Priority,Status,Steps to Reproduce,Expected Result,Actual Result,Recommended Fix,Evidence
+DB-BUG-001,A user created without a role gets admin rights,DBTC-003,Users,High,High,Open,"1. Run: npx playwright test -g ""DBTC-003""
+2. Check the result in the terminal or HTML report.",Insert is rejected,Insert was accepted and the role was stored as 'admin',"Set a default: role ENUM('admin','driver','passenger') NOT NULL DEFAULT 'passenger'.",evidence/DBTC-003-bug.png
+DB-BUG-002,Negative bus capacity can be saved,DBTC-010,Buses,Medium,Medium,Open,"1. Run: npx playwright test -g ""DBTC-010""
+2. Check the result in the terminal or HTML report.",Insert is rejected,Bus was saved with capacity = -1,Add CHECK (capacity > 0) and validate capacity in the API.,evidence/DBTC-010-bug.png
+DB-BUG-003,A boarding stop outside the route can be saved,DBTC-013,Subscriptions,Medium,Medium,Open,"1. Run: npx playwright test -g ""DBTC-013""
+2. Check the result in the terminal or HTML report.",Subscription is rejected,Subscription was saved with boarding_stop = Mars,Check in the subscribe API that the stop belongs to the trip route.,evidence/DBTC-013-bug.png
+DB-BUG-004,A trip can be saved on a route that is not approved,DBTC-014,Trips,High,High,Open,"1. Run: npx playwright test -g ""DBTC-014""
+2. Check the result in the terminal or HTML report.",Trip is rejected,Active trip was saved on a pending route,Allow trip start only for approved routes.,evidence/DBTC-014-bug.png
+DB-BUG-005,A trip can use another driver's bus,DBTC-015,Trips,High,High,Open,"1. Run: npx playwright test -g ""DBTC-015""
+2. Check the result in the terminal or HTML report.",Trip is rejected,Trip was saved; trip_driver and bus_owner are different,Check that the bus belongs to the logged-in driver before starting a trip.,evidence/DBTC-015-bug.png
+DB-BUG-006,An approved route without any stop can be saved,DBTC-022,Routes,Medium,Medium,Open,"1. Run: npx playwright test -g ""DBTC-022""
+2. The test creates the data, runs this query and checks the rows:
+SELECT r.route_name, s.stop_name
+FROM Routes r
+LEFT JOIN Route_Stops s ON s.route_id = r.id
+WHERE r.id = @r AND r.status = 'approved' AND s.id IS NULL;",0 rows,1 row returned: Join Route 22 is approved and has no stops,Check that a route has stops before the admin can approve it.,evidence/DBTC-022-bug.png
+DB-BUG-007,Stop travel times that decrease can be saved,DBTC-023,Route_Stops,Low,Low,Open,"1. Run: npx playwright test -g ""DBTC-023""
+2. The test creates the data, runs this query and checks the rows:
+SELECT a.stop_name AS stop, a.offset_minutes AS minutes, b.stop_name AS next_stop, b.offset_minutes AS next_minutes
+FROM Route_Stops a
+INNER JOIN Route_Stops b ON b.route_id = a.route_id AND b.stop_order = a.stop_order + 1
+WHERE a.route_id = @r AND b.offset_minutes < a.offset_minutes;",0 rows,1 row returned: Stop1 = 60 is followed by Stop2 = 10,Reject a stop whose offset_minutes is lower than the previous stop.,evidence/DBTC-023-bug.png
+DB-BUG-008,A passenger can have two active subscriptions,DBTC-024,Subscriptions,Medium,Medium,Open,"1. Run: npx playwright test -g ""DBTC-024""
+2. The test creates the data, runs this query and checks the rows:
+SELECT u.name, COUNT(*) AS active_subscriptions
+FROM Users u
+INNER JOIN Subscriptions s ON s.passenger_id = u.id
+WHERE u.id = @join24 AND s.is_active = 1
+GROUP BY u.id, u.name
+HAVING COUNT(*) > 1;",0 rows,1 row returned: Join24 has 2 active subscriptions,"Deactivate the old subscription and add the new one in one transaction, and enforce one active subscription per passenger.",evidence/DBTC-024-bug.png

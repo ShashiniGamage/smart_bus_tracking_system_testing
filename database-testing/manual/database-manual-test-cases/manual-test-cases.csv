@@ -1,0 +1,236 @@
+﻿Test Case ID,Scenario ID,Table/Area,Test Type,Test Case Title,Preconditions,Test Data,Test Steps,Expected Result,Actual Result,Status,Priority,Bug ID,Evidence
+DBTC-001,DBS-001,Database,Schema,All required tables exist,Connected to lankabus_test_db,lankabus_test_db,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+SHOW TABLES;
+3. Check the result.",7 tables are listed,All 7 tables are listed,Pass,High,,evidence/DBTC-001.png
+DBTC-002,DBS-002,Users,Unique,Duplicate email is rejected,Connected to lankabus_test_db,email = user02@test.lk (twice),"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Users(name,email,password,role) VALUES('A','user02@test.lk','x','driver');
+INSERT INTO Users(name,email,password,role) VALUES('B','user02@test.lk','x','driver');
+ROLLBACK;
+3. Check the result.",Second insert fails with Error 1062,Second insert failed with Error 1062 Duplicate entry,Pass,High,,
+DBTC-003,DBS-003,Users,Required field,User cannot be created without a role,Connected to lankabus_test_db,No role value,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Users(name,email,password) VALUES('A','user03@test.lk','x');
+SELECT email, role FROM Users WHERE email='user03@test.lk';
+ROLLBACK;
+3. Check the result.",Insert is rejected,Insert was accepted and the role was stored as 'admin',Fail,High,DB-BUG-001,bug-report-evidence/DB-BUG-001.png
+DBTC-004,DBS-004,Users,Boundary,Name longer than 100 characters is rejected,Connected to lankabus_test_db,name = 101 characters,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+INSERT INTO Users(name,email,password,role) VALUES(REPEAT('a',101),'user04@test.lk','x','driver');
+3. Check the result.",Insert fails with Error 1406,Insert failed with Error 1406 Data too long,Pass,Medium,,evidence/DBTC-004.png
+DBTC-005,DBS-005,Users,Boundary,Email longer than 255 characters is rejected,Connected to lankabus_test_db,email = 256 characters,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+INSERT INTO Users(name,email,password,role) VALUES('A',REPEAT('a',256),'x','driver');
+3. Check the result.",Insert fails with Error 1406,Insert failed with Error 1406 Data too long,Pass,Medium,,evidence/DBTC-005.png
+DBTC-006,DBS-006,Users,Invalid value,Invalid role is rejected,Connected to lankabus_test_db,role = 'manager',"1. Open a query tab and use lankabus_test_db.
+2. Run:
+INSERT INTO Users(name,email,password,role) VALUES('A','user06@test.lk','x','manager');
+3. Check the result.",Insert fails with Error 1265,Insert failed with Error 1265 Data truncated,Pass,High,,
+DBTC-007,DBS-007,Users,Default value,New user gets a default status,Connected to lankabus_test_db,No status value,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Users(name,email,password,role) VALUES('A','user07@test.lk','x','passenger');
+SELECT status FROM Users WHERE email='user07@test.lk';
+ROLLBACK;
+3. Check the result.",status = approved,status = approved,Pass,Medium,,
+DBTC-008,DBS-008,Buses,Unique,Duplicate bus number is rejected,Connected to lankabus_test_db,bus_number = BUS-08 (twice),"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Buses(bus_number) VALUES('BUS-08');
+INSERT INTO Buses(bus_number) VALUES('BUS-08');
+ROLLBACK;
+3. Check the result.",Second insert fails with Error 1062,Second insert failed with Error 1062 Duplicate entry,Pass,High,,
+DBTC-009,DBS-009,Buses,Required field,Bus number is required,Connected to lankabus_test_db,No bus_number,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+INSERT INTO Buses(type) VALUES('AC');
+3. Check the result.",Insert fails with Error 1364,Insert failed with Error 1364 no default value,Pass,High,,
+DBTC-010,DBS-010,Buses,Invalid value,Negative bus capacity is rejected,Connected to lankabus_test_db,capacity = -1,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Buses(bus_number,capacity) VALUES('BUS-102',-1);
+SELECT bus_number, capacity FROM Buses WHERE bus_number='BUS-102';
+ROLLBACK;
+3. Check the result.",Insert is rejected,Bus was saved with capacity = -1,Fail,Medium,DB-BUG-002,bug-report-evidence/DB-BUG-002.png
+DBTC-011,DBS-011,Buses,Foreign key,Bus with an unknown driver is rejected,Connected to lankabus_test_db,driver_id = 99999999,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+INSERT INTO Buses(bus_number,driver_id) VALUES('BUS-11',99999999);
+3. Check the result.",Insert fails with Error 1452,Insert failed with Error 1452 foreign key constraint,Pass,High,,
+DBTC-012,DBS-012,Trips,Invalid value,Invalid trip status is rejected,Connected to lankabus_test_db,status = 'paused',"1. Open a query tab and use lankabus_test_db.
+2. Run:
+INSERT INTO Trips(status) VALUES('paused');
+3. Check the result.",Insert fails with Error 1265,Insert failed with Error 1265 Data truncated,Pass,Medium,,
+DBTC-013,DBS-013,Subscriptions,Business rule,Boarding stop must be on the trip route,Connected to lankabus_test_db,boarding_stop = 'Mars',"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Routes(from_location,to_location,route_name,status) VALUES('Colombo','Kandy','Test Route 14','approved');
+SET @route = LAST_INSERT_ID();
+INSERT INTO Route_Stops(route_id,stop_name,stop_order) VALUES(@route,'Colombo',1);
+INSERT INTO Trips(route_id,status) VALUES(@route,'active');
+SET @trip = LAST_INSERT_ID();
+INSERT INTO Users(name,email,password,role) VALUES('P','user134@test.lk','x','passenger');
+INSERT INTO Subscriptions(passenger_id,trip_id,boarding_stop) VALUES(LAST_INSERT_ID(),@trip,'Mars');
+SELECT trip_id, boarding_stop FROM Subscriptions WHERE trip_id=@trip;
+ROLLBACK;
+3. Check the result.",Subscription is rejected,Subscription was saved with boarding_stop = Mars,Fail,Medium,DB-BUG-003,bug-report-evidence/DB-BUG-003.png
+DBTC-014,DBS-014,Trips,Business rule,Trip cannot use a route that is not approved,Connected to lankabus_test_db,Route status = pending,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Routes(from_location,to_location,route_name,status) VALUES('A','B','Test Route 14','pending');
+INSERT INTO Trips(route_id,status) VALUES(LAST_INSERT_ID(),'active');
+SELECT t.status AS trip_status, r.status AS route_status FROM Trips t JOIN Routes r ON r.id=t.route_id WHERE r.route_name='Test Route 14';
+ROLLBACK;
+3. Check the result.",Trip is rejected,Active trip was saved on a pending route,Fail,High,DB-BUG-004,bug-report-evidence/DB-BUG-004.png
+DBTC-015,DBS-015,Trips,Business rule,Driver cannot use another driver's bus,Connected to lankabus_test_db,Two different drivers,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Users(name,email,password,role) VALUES('DriverA','user15a@test.lk','x','driver');
+SET @a = LAST_INSERT_ID();
+INSERT INTO Users(name,email,password,role) VALUES('DriverB','user15b@test.lk','x','driver');
+INSERT INTO Buses(bus_number,driver_id) VALUES('BUS-15',LAST_INSERT_ID());
+INSERT INTO Trips(bus_id,driver_id,status) VALUES(LAST_INSERT_ID(),@a,'active');
+SELECT t.driver_id AS trip_driver, b.driver_id AS bus_owner FROM Trips t JOIN Buses b ON b.id=t.bus_id WHERE b.bus_number='BUS-15';
+ROLLBACK;
+3. Check the result.",Trip is rejected,Trip was saved; trip_driver and bus_owner are different,Fail,High,DB-BUG-005,bug-report-evidence/DB-BUG-005.png
+DBTC-016,DBS-016,Trips,INNER JOIN,"Active trip shows bus, route and driver details",Connected to lankabus_test_db,"Driver Join16, bus J-16, route Join Route 16, one active trip","1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Users(name,email,password,role) VALUES('Join16','join16@test.lk','x','driver');
+SET @join16 = LAST_INSERT_ID();
+INSERT INTO Buses(bus_number,driver_id) VALUES('J-16',@join16);
+SET @bus = LAST_INSERT_ID();
+INSERT INTO Routes(driver_id,from_location,to_location,route_name,status) VALUES(@join16,'Join Town A','Join Town B','Join Route 16','approved');
+SET @r = LAST_INSERT_ID();
+INSERT INTO Trips(route_id,driver_id,bus_id,status) VALUES(@r,@join16,@bus,'active');
+SET @t = LAST_INSERT_ID();
+SELECT b.bus_number, r.route_name, u.name AS driver_name
+FROM Trips t
+INNER JOIN Buses b ON b.id = t.bus_id
+INNER JOIN Routes r ON r.id = t.route_id
+INNER JOIN Users u ON u.id = t.driver_id
+WHERE t.id = @t;
+ROLLBACK;
+3. Check the result.","One row: J-16, Join Route 16, Join16","One row returned: J-16, Join Route 16, Join16",Pass,High,,
+DBTC-017,DBS-017,Route_Stops,INNER JOIN,Route stops are listed in the correct order,Connected to lankabus_test_db,Route Join Route 17 with Stop2 inserted before Stop1,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Routes(driver_id,from_location,to_location,route_name,status) VALUES(NULL,'Join Town A','Join Town B','Join Route 17','approved');
+SET @r = LAST_INSERT_ID();
+INSERT INTO Route_Stops(route_id,stop_name,stop_order,offset_minutes) VALUES(@r,'Stop2',2,30);
+INSERT INTO Route_Stops(route_id,stop_name,stop_order,offset_minutes) VALUES(@r,'Stop1',1,0);
+SELECT r.route_name, s.stop_name
+FROM Routes r
+INNER JOIN Route_Stops s ON s.route_id = r.id
+WHERE r.id = @r
+ORDER BY s.stop_order;
+ROLLBACK;
+3. Check the result.",Two rows: Stop1 then Stop2,Two rows returned: Stop1 then Stop2,Pass,Medium,,
+DBTC-018,DBS-018,Buses,LEFT JOIN,Driver without a bus is still listed,Connected to lankabus_test_db,Driver Join18 with no bus,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Users(name,email,password,role) VALUES('Join18','join18@test.lk','x','driver');
+SET @join18 = LAST_INSERT_ID();
+SELECT u.name, b.bus_number
+FROM Users u
+LEFT JOIN Buses b ON b.driver_id = u.id
+WHERE u.id = @join18;
+ROLLBACK;
+3. Check the result.",One row: Join18 with bus_number NULL,"One row returned: Join18, bus_number NULL",Pass,Medium,,
+DBTC-019,DBS-019,Routes,INNER JOIN,Passenger search returns only approved routes,Connected to lankabus_test_db,"One approved route and one pending route, each with an active trip","1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Routes(driver_id,from_location,to_location,route_name,status) VALUES(NULL,'Join Town A','Join Town B','Join Route 19 Approved','approved');
+SET @ra = LAST_INSERT_ID();
+INSERT INTO Trips(route_id,driver_id,bus_id,status) VALUES(@ra,NULL,NULL,'active');
+SET @t1 = LAST_INSERT_ID();
+INSERT INTO Routes(driver_id,from_location,to_location,route_name,status) VALUES(NULL,'Join Town A','Join Town B','Join Route 19 Pending','pending');
+SET @rp = LAST_INSERT_ID();
+INSERT INTO Trips(route_id,driver_id,bus_id,status) VALUES(@rp,NULL,NULL,'active');
+SET @t2 = LAST_INSERT_ID();
+SELECT r.route_name
+FROM Routes r
+INNER JOIN Trips t ON t.route_id = r.id
+WHERE r.status = 'approved' AND r.id IN (@ra, @rp);
+ROLLBACK;
+3. Check the result.",Only Join Route 19 Approved is returned,Only Join Route 19 Approved was returned,Pass,High,,
+DBTC-020,DBS-020,Subscriptions,INNER JOIN,"Subscription shows passenger, route and boarding stop",Connected to lankabus_test_db,Passenger Join20 subscribed at Stop1,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Users(name,email,password,role) VALUES('Join20','join20@test.lk','x','passenger');
+SET @join20 = LAST_INSERT_ID();
+INSERT INTO Routes(driver_id,from_location,to_location,route_name,status) VALUES(NULL,'Join Town A','Join Town B','Join Route 20','approved');
+SET @r = LAST_INSERT_ID();
+INSERT INTO Route_Stops(route_id,stop_name,stop_order,offset_minutes) VALUES(@r,'Stop1',1,0);
+INSERT INTO Trips(route_id,driver_id,bus_id,status) VALUES(@r,NULL,NULL,'active');
+SET @t = LAST_INSERT_ID();
+INSERT INTO Subscriptions(passenger_id,trip_id,boarding_stop) VALUES(@join20,@t,'Stop1');
+SELECT u.name, r.route_name, s.boarding_stop
+FROM Subscriptions s
+INNER JOIN Users u ON u.id = s.passenger_id
+INNER JOIN Trips t ON t.id = s.trip_id
+INNER JOIN Routes r ON r.id = t.route_id
+WHERE u.id = @join20;
+ROLLBACK;
+3. Check the result.","One row: Join20, Join Route 20, Stop1","One row returned: Join20, Join Route 20, Stop1",Pass,High,,
+DBTC-021,DBS-021,Route_Stops,LEFT JOIN,Deleting a route leaves no orphan stops,Connected to lankabus_test_db,"Route with two stops, then deleted","1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Routes(driver_id,from_location,to_location,route_name,status) VALUES(NULL,'Join Town A','Join Town B','Join Route 21','approved');
+SET @r = LAST_INSERT_ID();
+INSERT INTO Route_Stops(route_id,stop_name,stop_order,offset_minutes) VALUES(@r,'Stop1',1,0);
+INSERT INTO Route_Stops(route_id,stop_name,stop_order,offset_minutes) VALUES(@r,'Stop2',2,0);
+DELETE FROM Routes WHERE id = @r;
+SELECT s.stop_name
+FROM Route_Stops s
+LEFT JOIN Routes r ON r.id = s.route_id
+WHERE s.route_id = @r AND r.id IS NULL;
+ROLLBACK;
+3. Check the result.",0 rows,0 rows returned,Pass,High,,
+DBTC-022,DBS-022,Routes,LEFT JOIN,Approved route must have at least one stop,Connected to lankabus_test_db,Approved route with no stops,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Routes(driver_id,from_location,to_location,route_name,status) VALUES(NULL,'Join Town A','Join Town B','Join Route 22','approved');
+SET @r = LAST_INSERT_ID();
+SELECT r.route_name, s.stop_name
+FROM Routes r
+LEFT JOIN Route_Stops s ON s.route_id = r.id
+WHERE r.id = @r AND r.status = 'approved' AND s.id IS NULL;
+ROLLBACK;
+3. Check the result.",0 rows,1 row returned: Join Route 22 is approved and has no stops,Fail,Medium,DB-BUG-006,bug-report-evidence/DB-BUG-006.png
+DBTC-023,DBS-023,Route_Stops,SELF JOIN,Stop travel time must not decrease along the route,Connected to lankabus_test_db,"Stop1 = 60 minutes, Stop2 = 10 minutes","1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Routes(driver_id,from_location,to_location,route_name,status) VALUES(NULL,'Join Town A','Join Town B','Join Route 23','approved');
+SET @r = LAST_INSERT_ID();
+INSERT INTO Route_Stops(route_id,stop_name,stop_order,offset_minutes) VALUES(@r,'Stop1',1,60);
+INSERT INTO Route_Stops(route_id,stop_name,stop_order,offset_minutes) VALUES(@r,'Stop2',2,10);
+SELECT a.stop_name AS stop, a.offset_minutes AS minutes, b.stop_name AS next_stop, b.offset_minutes AS next_minutes
+FROM Route_Stops a
+INNER JOIN Route_Stops b ON b.route_id = a.route_id AND b.stop_order = a.stop_order + 1
+WHERE a.route_id = @r AND b.offset_minutes < a.offset_minutes;
+ROLLBACK;
+3. Check the result.",0 rows,1 row returned: Stop1 = 60 is followed by Stop2 = 10,Fail,Low,DB-BUG-007,bug-report-evidence/DB-BUG-007.png
+DBTC-024,DBS-024,Subscriptions,JOIN with GROUP BY,Passenger has only one active subscription,Connected to lankabus_test_db,Passenger Join24 subscribed to two active trips,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Users(name,email,password,role) VALUES('Join24','join24@test.lk','x','passenger');
+SET @join24 = LAST_INSERT_ID();
+INSERT INTO Routes(driver_id,from_location,to_location,route_name,status) VALUES(NULL,'Join Town A','Join Town B','Join Route 24','approved');
+SET @r = LAST_INSERT_ID();
+INSERT INTO Route_Stops(route_id,stop_name,stop_order,offset_minutes) VALUES(@r,'Stop1',1,0);
+INSERT INTO Trips(route_id,driver_id,bus_id,status) VALUES(@r,NULL,NULL,'active');
+SET @t1 = LAST_INSERT_ID();
+INSERT INTO Trips(route_id,driver_id,bus_id,status) VALUES(@r,NULL,NULL,'active');
+SET @t2 = LAST_INSERT_ID();
+INSERT INTO Subscriptions(passenger_id,trip_id,boarding_stop) VALUES(@join25,@t1,'Stop1');
+INSERT INTO Subscriptions(passenger_id,trip_id,boarding_stop) VALUES(@join25,@t2,'Stop1');
+SELECT u.name, COUNT(*) AS active_subscriptions
+FROM Users u
+INNER JOIN Subscriptions s ON s.passenger_id = u.id
+WHERE u.id = @join24 AND s.is_active = 1
+GROUP BY u.id, u.name
+HAVING COUNT(*) > 1;
+ROLLBACK;
+3. Check the result.",0 rows,1 row returned: Join24 has 2 active subscriptions,Fail,Medium,DB-BUG-008,bug-report-evidence/DB-BUG-008.png

@@ -1,0 +1,25 @@
+﻿Scenario ID,Table/Area,Scenario Type,Test Scenario,Verification,Expected Result,Priority
+DBS-001,Database,Schema,All required tables exist,Playwright automated test,7 tables are listed,High
+DBS-002,Users,Unique,Duplicate email is rejected,Playwright automated test,Second insert fails with Error 1062,High
+DBS-003,Users,Required field,User cannot be created without a role,Playwright automated test,Insert is rejected,High
+DBS-004,Users,Boundary,Name longer than 100 characters is rejected,Playwright automated test,Insert fails with Error 1406,Medium
+DBS-005,Users,Boundary,Email longer than 255 characters is rejected,Playwright automated test,Insert fails with Error 1406,Medium
+DBS-006,Users,Invalid value,Invalid role is rejected,Playwright automated test,Insert fails with Error 1265,High
+DBS-007,Users,Default value,New user gets a default status,Playwright automated test,status = approved,Medium
+DBS-008,Buses,Unique,Duplicate bus number is rejected,Playwright automated test,Second insert fails with Error 1062,High
+DBS-009,Buses,Required field,Bus number is required,Playwright automated test,Insert fails with Error 1364,High
+DBS-010,Buses,Invalid value,Negative bus capacity is rejected,Playwright automated test,Insert is rejected,Medium
+DBS-011,Buses,Foreign key,Bus with an unknown driver is rejected,Playwright automated test,Insert fails with Error 1452,High
+DBS-012,Trips,Invalid value,Invalid trip status is rejected,Playwright automated test,Insert fails with Error 1265,Medium
+DBS-013,Subscriptions,Business rule,Boarding stop must be on the trip route,Playwright automated test,Subscription is rejected,Medium
+DBS-014,Trips,Business rule,Trip cannot use a route that is not approved,Playwright automated test,Trip is rejected,High
+DBS-015,Trips,Business rule,Driver cannot use another driver's bus,Playwright automated test,Trip is rejected,High
+DBS-016,Trips,INNER JOIN,"Active trip shows bus, route and driver details",Playwright automated test,"One row: J-16, Join Route 16, Join16",High
+DBS-017,Route_Stops,INNER JOIN,Route stops are listed in the correct order,Playwright automated test,Two rows: Stop1 then Stop2,Medium
+DBS-018,Buses,LEFT JOIN,Driver without a bus is still listed,Playwright automated test,One row: Join18 with bus_number NULL,Medium
+DBS-019,Routes,INNER JOIN,Passenger search returns only approved routes,Playwright automated test,Only Join Route 19 Approved is returned,High
+DBS-020,Subscriptions,INNER JOIN,"Subscription shows passenger, route and boarding stop",Playwright automated test,"One row: Join20, Join Route 20, Stop1",High
+DBS-021,Route_Stops,LEFT JOIN,Deleting a route leaves no orphan stops,Playwright automated test,0 rows,High
+DBS-022,Routes,LEFT JOIN,Approved route must have at least one stop,Playwright automated test,0 rows,Medium
+DBS-023,Route_Stops,SELF JOIN,Stop travel time must not decrease along the route,Playwright automated test,0 rows,Low
+DBS-024,Subscriptions,JOIN with GROUP BY,Passenger has only one active subscription,Playwright automated test,0 rows,Medium

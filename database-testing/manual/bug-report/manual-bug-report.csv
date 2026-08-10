@@ -1,0 +1,93 @@
+﻿Bug ID,Title,Test Case ID,Module / Table,Severity,Priority,Status,Steps to Reproduce,Expected Result,Actual Result,Recommended Fix,Evidence
+DB-BUG-001,A user created without a role gets admin rights,DBTC-003,Users,High,High,Open,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Users(name,email,password) VALUES('A','user03@test.lk','x');
+SELECT email, role FROM Users WHERE email='user03@test.lk';
+ROLLBACK;
+3. Check the result.",Insert is rejected,Insert was accepted and the role was stored as 'admin',"Set a default: role ENUM('admin','driver','passenger') NOT NULL DEFAULT 'passenger'.",bug-report-evidence/DB-BUG-001.png
+DB-BUG-002,Negative bus capacity can be saved,DBTC-010,Buses,Medium,Medium,Open,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Buses(bus_number,capacity) VALUES('BUS-102',-1);
+SELECT bus_number, capacity FROM Buses WHERE bus_number='BUS-102';
+ROLLBACK;
+3. Check the result.",Insert is rejected,Bus was saved with capacity = -1,Add CHECK (capacity > 0) and validate capacity in the API.,bug-report-evidence/DB-BUG-002.png
+DB-BUG-003,A boarding stop outside the route can be saved,DBTC-013,Subscriptions,Medium,Medium,Open,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Routes(from_location,to_location,route_name,status) VALUES('Colombo','Kandy','Test Route 14','approved');
+SET @route = LAST_INSERT_ID();
+INSERT INTO Route_Stops(route_id,stop_name,stop_order) VALUES(@route,'Colombo',1);
+INSERT INTO Trips(route_id,status) VALUES(@route,'active');
+SET @trip = LAST_INSERT_ID();
+INSERT INTO Users(name,email,password,role) VALUES('P','user134@test.lk','x','passenger');
+INSERT INTO Subscriptions(passenger_id,trip_id,boarding_stop) VALUES(LAST_INSERT_ID(),@trip,'Mars');
+SELECT trip_id, boarding_stop FROM Subscriptions WHERE trip_id=@trip;
+ROLLBACK;
+3. Check the result.",Subscription is rejected,Subscription was saved with boarding_stop = Mars,Check in the subscribe API that the stop belongs to the trip route.,bug-report-evidence/DB-BUG-003.png
+DB-BUG-004,A trip can be saved on a route that is not approved,DBTC-014,Trips,High,High,Open,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Routes(from_location,to_location,route_name,status) VALUES('A','B','Test Route 14','pending');
+INSERT INTO Trips(route_id,status) VALUES(LAST_INSERT_ID(),'active');
+SELECT t.status AS trip_status, r.status AS route_status FROM Trips t JOIN Routes r ON r.id=t.route_id WHERE r.route_name='Test Route 14';
+ROLLBACK;
+3. Check the result.",Trip is rejected,Active trip was saved on a pending route,Allow trip start only for approved routes.,bug-report-evidence/DB-BUG-004.png
+DB-BUG-005,A trip can use another driver's bus,DBTC-015,Trips,High,High,Open,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Users(name,email,password,role) VALUES('DriverA','user15a@test.lk','x','driver');
+SET @a = LAST_INSERT_ID();
+INSERT INTO Users(name,email,password,role) VALUES('DriverB','user15b@test.lk','x','driver');
+INSERT INTO Buses(bus_number,driver_id) VALUES('BUS-15',LAST_INSERT_ID());
+INSERT INTO Trips(bus_id,driver_id,status) VALUES(LAST_INSERT_ID(),@a,'active');
+SELECT t.driver_id AS trip_driver, b.driver_id AS bus_owner FROM Trips t JOIN Buses b ON b.id=t.bus_id WHERE b.bus_number='BUS-15';
+ROLLBACK;
+3. Check the result.",Trip is rejected,Trip was saved; trip_driver and bus_owner are different,Check that the bus belongs to the logged-in driver before starting a trip.,bug-report-evidence/DB-BUG-005.png
+DB-BUG-006,An approved route without any stop can be saved,DBTC-022,Routes,Medium,Medium,Open,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Routes(driver_id,from_location,to_location,route_name,status) VALUES(NULL,'Join Town A','Join Town B','Join Route 22','approved');
+SET @r = LAST_INSERT_ID();
+SELECT r.route_name, s.stop_name
+FROM Routes r
+LEFT JOIN Route_Stops s ON s.route_id = r.id
+WHERE r.id = @r AND r.status = 'approved' AND s.id IS NULL;
+ROLLBACK;
+3. Check the result.",0 rows,1 row returned: Join Route 22 is approved and has no stops,Check that a route has stops before the admin can approve it.,bug-report-evidence/DB-BUG-006.png
+DB-BUG-007,Stop travel times that decrease can be saved,DBTC-023,Route_Stops,Low,Low,Open,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Routes(driver_id,from_location,to_location,route_name,status) VALUES(NULL,'Join Town A','Join Town B','Join Route 23','approved');
+SET @r = LAST_INSERT_ID();
+INSERT INTO Route_Stops(route_id,stop_name,stop_order,offset_minutes) VALUES(@r,'Stop1',1,60);
+INSERT INTO Route_Stops(route_id,stop_name,stop_order,offset_minutes) VALUES(@r,'Stop2',2,10);
+SELECT a.stop_name AS stop, a.offset_minutes AS minutes, b.stop_name AS next_stop, b.offset_minutes AS next_minutes
+FROM Route_Stops a
+INNER JOIN Route_Stops b ON b.route_id = a.route_id AND b.stop_order = a.stop_order + 1
+WHERE a.route_id = @r AND b.offset_minutes < a.offset_minutes;
+ROLLBACK;
+3. Check the result.",0 rows,1 row returned: Stop1 = 60 is followed by Stop2 = 10,Reject a stop whose offset_minutes is lower than the previous stop.,bug-report-evidence/DB-BUG-007.png
+DB-BUG-008,A passenger can have two active subscriptions,DBTC-024,Subscriptions,Medium,Medium,Open,"1. Open a query tab and use lankabus_test_db.
+2. Run:
+START TRANSACTION;
+INSERT INTO Users(name,email,password,role) VALUES('Join24','join24@test.lk','x','passenger');
+SET @join24 = LAST_INSERT_ID();
+INSERT INTO Routes(driver_id,from_location,to_location,route_name,status) VALUES(NULL,'Join Town A','Join Town B','Join Route 24','approved');
+SET @r = LAST_INSERT_ID();
+INSERT INTO Route_Stops(route_id,stop_name,stop_order,offset_minutes) VALUES(@r,'Stop1',1,0);
+INSERT INTO Trips(route_id,driver_id,bus_id,status) VALUES(@r,NULL,NULL,'active');
+SET @t1 = LAST_INSERT_ID();
+INSERT INTO Trips(route_id,driver_id,bus_id,status) VALUES(@r,NULL,NULL,'active');
+SET @t2 = LAST_INSERT_ID();
+INSERT INTO Subscriptions(passenger_id,trip_id,boarding_stop) VALUES(@join25,@t1,'Stop1');
+INSERT INTO Subscriptions(passenger_id,trip_id,boarding_stop) VALUES(@join25,@t2,'Stop1');
+SELECT u.name, COUNT(*) AS active_subscriptions
+FROM Users u
+INNER JOIN Subscriptions s ON s.passenger_id = u.id
+WHERE u.id = @join24 AND s.is_active = 1
+GROUP BY u.id, u.name
+HAVING COUNT(*) > 1;
+ROLLBACK;
+3. Check the result.",0 rows,1 row returned: Join24 has 2 active subscriptions,"Deactivate the old subscription and add the new one in one transaction, and enforce one active subscription per passenger.",bug-report-evidence/DB-BUG-008.png
