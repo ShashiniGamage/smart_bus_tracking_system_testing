@@ -1,0 +1,20 @@
+﻿Scenario ID,Requirement ID,Module,Scenario Type,Test Scenario,Expected Result,Priority
+RTS-001,FR-UI-001,Navigation & Header,Responsive,Verify navigation menu responsiveness on mobile devices,Navigation menu is accessible and usable without horizontal overflow,High
+RTS-002,FR-UI-001,Navigation & Header,Responsive,Verify navigation layout on tablet devices,Navigation links remain visible and usable without overlapping,High
+RTS-003,FR-UI-002,Home Page,Responsive,Verify home page layout on mobile devices,Home page content adapts to mobile viewport and remains readable,High
+RTS-004,FR-UI-003,Registration,Responsive,Verify registration form responsiveness on mobile devices,Registration fields and buttons fit the viewport and remain usable,High
+RTS-005,FR-UI-004,Login,Responsive,Verify login form responsiveness on mobile devices,Login form elements remain aligned and accessible,High
+RTS-006,FR-UI-005,Passenger Dashboard,Responsive,Verify passenger dashboard responsiveness on mobile devices,Dashboard cards and route search adapt to the mobile viewport,High
+RTS-007,FR-UI-006,Live Tracking,Responsive,Verify live tracking map and ETA display on mobile devices,Map and ETA details remain visible and usable,High
+RTS-008,FR-UI-007,Driver Dashboard,Responsive,Verify driver dashboard responsiveness on mobile devices,Trip controls and GPS information remain accessible,High
+RTS-009,FR-UI-008,Admin Dashboard,Responsive,Verify admin dashboard responsiveness on tablet devices,Admin panels and tables remain readable and usable,High
+RTS-010,FR-UI-008,Admin Dashboard,Responsive,Verify admin dashboard responsiveness on mobile devices,Admin content remains accessible without unintended layout issues,Medium
+RTS-011,FR-UI-009,Forms & Validation,Responsive,Verify validation message responsiveness on mobile devices,Validation messages are readable and do not overlap form controls,High
+RTS-012,FR-UI-010,Desktop Layout,Responsive,Verify application layout on different desktop resolutions,Application content remains aligned and readable,Medium
+RTS-013,FR-UI-011,Application Layout,Responsive,Verify horizontal overflow across different viewport sizes,No unintended horizontal scrolling occurs,High
+RTS-014,FR-UI-012,Touch Interaction,Responsive,Verify touch target accessibility on mobile devices,Interactive elements are easy to tap and appropriately sized,Medium
+RTS-015,FR-UI-013,Live Tracking Map,Responsive,Verify map container responsiveness on tablet devices,Map scales correctly without clipping or overlapping other content,High
+RTS-016,FR-UI-014,Footer,Responsive,Verify footer responsiveness on mobile devices,Footer content wraps correctly and remains readable,Low
+RTS-017,FR-UI-015,About Page,Responsive,Verify About page responsiveness across different viewport sizes,About page content displays fully without clipping or horizontal scrolling,High
+RTS-018,FR-UI-016,Services Page,Responsive,Verify Services page responsiveness across different viewport sizes,Services page content displays fully without clipping or horizontal scrolling,High
+RTS-019,FR-UI-017,Contact Page,Responsive,Verify Contact page responsiveness across different viewport sizes,Contact form and input fields fit the viewport without clipping,High

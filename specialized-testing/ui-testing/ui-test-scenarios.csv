@@ -1,0 +1,14 @@
+﻿Scenario ID,Module,Scenario Type,Test Scenario,Expected Result,Priority
+UIS-001,Navigation & Header,Positive,"Verify header navigation, menus and logout","Links, menus and logout work and lead to the correct pages",High
+UIS-002,Authentication UI,Negative,Verify login and registration input validation,Invalid input is blocked with a clear message; valid input is accepted,High
+UIS-003,Role-Based Access UI,Negative,Verify role-based access to screens,Users only reach screens allowed for their role,High
+UIS-004,Route Search & Stops,Positive,Verify route search and stop selection,Matching buses and ordered stops are shown; bad input gets a message,High
+UIS-005,Passenger Map & ETA,Positive,Verify live map tracking and ETA,Bus position and ETA update without refresh,High
+UIS-006,ETA Fallback & Alerts,Positive,Verify ETA source badge and alerts,"ETA source is shown and delay, cancel and arrival alerts appear",High
+UIS-007,Driver Dashboard,Positive,Verify driver trip controls,"Driver can start, delay, end and cancel trips with valid input",High
+UIS-008,Bus & Route Setup,Negative,"Verify bus, route and schedule forms",Invalid or missing values are rejected; valid values are saved,High
+UIS-009,Admin Approvals,Positive,Verify admin approvals and dashboard,Approvals update status and counts match the data,Medium
+UIS-010,Profile Screen,Positive,Verify user profile screen,User can view and edit the profile,Medium
+UIS-011,Typography & Media,Positive,Verify text readability and images,Text is readable with no garbled characters or broken images,Medium
+UIS-012,Responsive & Browsers,Positive,Verify responsive and cross-browser layout,Layout works on all supported sizes and browsers,Medium
+UIS-013,Static Pages & Footer,Negative,"Verify contact form, footer links and content","Form sends data, links work and information is consistent",Low

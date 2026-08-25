@@ -1,0 +1,12 @@
+﻿Scenario ID,Role,Test Scenario,Requirement,Priority,Test Cases,Status
+UT-TS-01,Visitor,Visitor opens the home page and understands where to start,FR-006,High,"UT-TC-001, UT-TC-002",Partial
+UT-TS-02,"Passenger, Driver",New user registers as a passenger or driver,"FR-001, FR-005",High,"UT-TC-003, UT-TC-004, UT-TC-005, UT-TC-006",Fail
+UT-TS-03,All,User logs in and recovers from a login mistake,"FR-002, FR-003, FR-022",High,"UT-TC-007, UT-TC-008, UT-TC-009, UT-TC-010",Fail
+UT-TS-04,Passenger,Passenger searches for a bus and selects one,"FR-007, FR-008",High,"UT-TC-011, UT-TC-012",Fail
+UT-TS-05,Passenger,"Passenger selects a boarding stop, starts and stops tracking","FR-009, FR-010",High,"UT-TC-013, UT-TC-014, UT-TC-018",Pass
+UT-TS-06,Passenger,"Passenger understands bus location, arrival time and alerts","FR-011 to FR-013, FR-031",High,"UT-TC-015, UT-TC-016, UT-TC-017",Partial
+UT-TS-07,Driver,"Driver registers a bus, submits a route and adds a schedule","FR-015, FR-025",Medium,"UT-TC-019, UT-TC-020, UT-TC-021",Fail
+UT-TS-08,Driver,"Driver starts, delays, ends and cancels a trip",FR-016 to FR-021,High,"UT-TC-022, UT-TC-023, UT-TC-024, UT-TC-025",Fail
+UT-TS-09,Admin,Admin approves or rejects drivers and routes,FR-023 to FR-026,High,"UT-TC-026, UT-TC-027, UT-TC-028",Fail
+UT-TS-10,Admin,Admin monitors active trips and incidents,FR-027,Medium,UT-TC-029,Pass
+UT-TS-11,All,User uses the system on a mobile phone,Non-functional,High,"UT-TC-030, UT-TC-031",Fail

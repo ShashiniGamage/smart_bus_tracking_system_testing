@@ -1,0 +1,143 @@
+﻿Test Case ID,Scenario ID,Precondition,Test Data,Test Steps,Expected Result,Actual Result,Status,Remarks
+UT-TC-001,UT-TS-01,System is running and test data is ready,URL: /,"1. Open the home page
+2. Read the page without clicking
+3. Ask the user to say what the system does",User can explain what the system does within 30 seconds,"Home page shows a headline, live tracking text and a Track a Bus button",Not Tested,Needs a real user to test
+UT-TC-002,UT-TS-01,System is running and test data is ready,Not logged in,"1. Open the home page without logging in
+2. Look for a live tracking link
+3. Click Track a Bus",User finds live tracking within 1 minute without help,"Track a Bus, Try It Now, View Live Map and Live Routes links are visible",Pass,Time was not measured with a real user
+UT-TC-003,UT-TS-02,System is running and test data is ready,QA Passenger; qa.pass@test.com; 0771234567; Pass@123,"1. Open /register
+2. Select Passenger
+3. Enter name, email, phone and password
+4. Click Register as Passenger
+5. Read the message",Password rule is shown before submitting. A success message appears and the login page opens,"""User registered successfully"" message appeared. The password rule was not shown before submitting",Fail,"The field only says ""Create a strong password"""
+UT-TC-004,UT-TS-02,System is running and test data is ready,qa.pw@test.com; Pass@12345 (10 characters),"1. Open /register
+2. Select Passenger
+3. Enter name, email and phone
+4. Enter the 10-character password
+5. Click Register as Passenger
+6. Read the message","A 10-character password is accepted, or the rule is clear before submitting","Rejected with ""Password must be exactly 8 characters""",Fail,FR-001 requires at least 8 characters
+UT-TC-005,UT-TS-02,System is running and test data is ready,QA Driver; qa.driver@test.com; Pass@123,"1. Open /register
+2. Click Bus Driver
+3. Read the approval notice
+4. Enter the details
+5. Click Register as Driver",User finds the driver option and understands that admin approval is needed,"Approval notice shown, then ""Driver registered. Awaiting admin approval.""",Pass,
+UT-TC-006,UT-TS-02,System is running and test data is ready,Name: letter A x 150; qa.long@test.com; Pass@123,"1. Open /register
+2. Enter a name with 150 letters
+3. Enter email, phone and password
+4. Click Register as Passenger
+5. Read the message",A clear message about the name field is shown,"""Server error"" is shown",Fail,See UT-BUG-02
+UT-TC-007,UT-TS-03,System is running and test data is ready,kamal@123; wrong: Wrong@12; correct: Pass@123,"1. Open /login
+2. Enter the email and wrong password
+3. Click Login to Dashboard
+4. Read the message
+5. Enter the correct password
+6. Click Login to Dashboard",Clear error message; user recovers without help,"""Invalid email or password"" was shown. The correct password then opened the passenger dashboard",Pass,
+UT-TC-008,UT-TS-03,System is running and test data is ready,Pending driver: qa.driver@test.com (before approval),"1. Open /login
+2. Enter the pending driver email and password
+3. Click Login to Dashboard
+4. Read the message",A message says the account is waiting for admin approval,"""Your account is pending admin approval.""",Pass,
+UT-TC-009,UT-TS-03,System is running and test data is ready,None,"1. Open /login
+2. Look for a Forgot Password or Reset Password link",A forgot password option is available,There is no forgot password option,Fail,Add password reset
+UT-TC-010,UT-TS-03,System is running and test data is ready,URL: /,"1. Open the home page on a computer
+2. Move the mouse over Login
+3. Click Admin login",Admin login is found within 30 seconds,Admin login page (/admin-access) opened,Pass,The link appears only on hover. The mobile menu has no Admin login
+UT-TC-011,UT-TS-04,Passenger account exists and an approved route has a trip,Login: kamal@123 / Pass@123; From: Mawanella; To: Kegalle,"1. Log in as passenger
+2. Enter Mawanella in From
+3. Enter Kegalle in To
+4. Click Search
+5. Check the bus list","Matching buses are listed with a clear number, type and status","Bus gf64789 (Ordinary, active) was listed",Pass,
+UT-TC-012,UT-TS-04,Passenger account exists and an approved route has a trip,Login: kamal@123 / Pass@123; From: Mawanela; To: Kegalle,"1. Log in as passenger
+2. Enter Mawanela in From
+3. Enter Kegalle in To
+4. Click Search
+5. Read the message",The message helps the user correct the spelling,"Only ""No buses found for Mawanela → Kegalle"" was shown",Fail,Add town name suggestions
+UT-TC-013,UT-TS-05,Logged in as passenger and an approved route has a trip,Login: kamal@123 / Pass@123; gf64789; stop: Kegalle,"1. Search Mawanella to Kegalle
+2. Select bus gf64789
+3. Select Kegalle as boarding stop
+4. Click Track This Bus",The next step is clear and a tracking message appears,"""Tracking gf64789 from Kegalle"" and a live panel with arrival time were shown",Pass,
+UT-TC-014,UT-TS-05,Logged in as passenger and an approved route has a trip,Login: kamal@123 / Pass@123; gf64789; no stop,"1. Search Mawanella to Kegalle
+2. Select bus gf64789
+3. Do not select a stop
+4. Click Track This Bus",A message asks the user to select a stop,"""Select your boarding stop first"" was shown",Pass,
+UT-TC-015,UT-TS-06,Logged in as passenger and an approved route has a trip,Login: kamal@123 / Pass@123; gf64789; stop: Kegalle,"1. Track bus gf64789
+2. Ask the user where the bus is
+3. Ask the user when it will arrive
+4. Compare the answers with the screen",User answers both questions correctly within 20 seconds,"Screen shows ""Mawanella to Anwarama"" and the arrival time at the stop",Not Tested,Needs a real user to test
+UT-TC-016,UT-TS-06,Logged in as passenger and an approved route has a trip,Passenger: kamal@123 / Pass@123; Driver: sunil@123 / Pass@123; Block driver location; Wait 45 seconds,"1. Driver starts a trip with location on
+2. Passenger tracks the bus
+3. Block location on the driver browser
+4. Wait 45 seconds
+5. Check the passenger screen",User understands that the arrival time now comes from the timetable,"Label changed to ""GPS lost – timetable adjusted""",Pass,User understanding was not measured
+UT-TC-017,UT-TS-06,Logged in as passenger and an approved route has a trip,Passenger: kamal@123 / Pass@123; Driver: sunil@123 / Pass@123; 15 min delay; trip cancel; stop: Kegalle,"1. Passenger tracks the bus
+2. Driver reports a 15 minute delay
+3. Check the passenger alert
+4. Driver cancels the trip
+5. Check the passenger alert","Alerts are noticed, understood and stay long enough to read",Delay and cancel alerts appeared with clear text,Partial,"""2 stops away"" alert did not occur with this test data"
+UT-TC-018,UT-TS-05,Logged in as passenger and an approved route has a trip,Login: kamal@123 / Pass@123; gf64789,"1. Passenger starts tracking the bus
+2. Click Stop
+3. Check the message and screen",User finds the Stop button easily and a confirmation appears,"""Tracking stopped"" was shown and stop selection appeared again",Pass,
+UT-TC-019,UT-TS-07,Approved driver account exists,Login: qa.driver@test.com / Pass@123; QA-0001; capacity 0,"1. Log in as driver
+2. Open My Bus
+3. Enter bus number QA-0001 and capacity 0
+4. Click Register Bus
+5. Read the message",A valid bus is saved. Capacity 0 is rejected with a clear message,"Capacity 0 was accepted. ""Bus registered"" was shown with an empty capacity",Fail,
+UT-TC-020,UT-TS-07,Approved driver account exists,"Login: qa.driver@test.com / Pass@123; Mawanella (0), Molagoda (10), Kegalle (20)","1. Log in as driver
+2. Open Routes
+3. Add 3 stops with minutes
+4. Submit without map locations
+5. Read the message
+6. Set each stop on the map
+7. Submit again",Route is submitted without help. Missing map locations or minutes are clearly reported,A message asked for map locations. The route was then submitted as pending,Pass,Missing minutes case was not tested
+UT-TC-021,UT-TS-07,Approved driver account exists,Login: qa.driver@test.com / Pass@123; QA Route; 08:00; Mon to Fri,"1. Log in as driver
+2. Open Schedules
+3. Select QA Route and 08:00
+4. Select Monday to Friday
+5. Click Create Schedule",Schedule is created and days are easy to select,"""Schedule created successfully""",Pass,
+UT-TC-022,UT-TS-08,Approved driver account exists,"Login: sunil@123 / Pass@123; Route Mawanella-Kegalle; simulated GPS 7.2523, 80.4471","1. Log in as driver
+2. Allow location access
+3. Open Trips
+4. Select the schedule
+5. Click Start Trip
+6. Check the GPS status",Trip starts within 3 taps and the GPS status is clear,"Trip became active and showed ""GPS OK (±10 m)""",Pass,"3 taps, using simulated GPS"
+UT-TC-023,UT-TS-08,Logged in as approved driver,Login: sunil@123 / Pass@123; Reason: Heavy traffic; 15 minutes,"1. During an active trip click Report Delay
+2. Enter Heavy traffic and 15 minutes
+3. Click Report
+4. Check the passenger and admin screens",Delay is reported within 30 seconds and a confirmation appears,"Passenger got a ""+15 min"" alert and admin saw the trip as delayed",Pass,
+UT-TC-024,UT-TS-08,Approved driver account exists,Login: sunil@123 / Pass@123; Active trip,"1. Log in as driver with an active trip
+2. Click End Trip once
+3. Check if a confirmation appears",System asks for confirmation before ending,Trip ended immediately without confirmation,Fail,Add a confirmation message
+UT-TC-025,UT-TS-08,Logged in as approved driver,Login: sunil@123 / Pass@123; Active trip,"1. Start a new trip as driver
+2. Click Cancel Trip
+3. Read the question
+4. Click OK
+5. Check the passenger alert",Confirmation is shown and its choices are clear,"""Cancel this trip?"" was shown. The trip was cancelled and the passenger was alerted",Pass,Uses the browser OK / Cancel box
+UT-TC-026,UT-TS-09,Admin account exists and test data is ready,Login: admin@123 / Pass@123; qa.driver@test.com,"1. Log in as admin
+2. Open Drivers
+3. Find qa.driver@test.com
+4. Click Approve
+5. Check the status",Admin finds the pending driver quickly and a success message appears,"""Driver approved"" was shown and status changed to approved",Pass,
+UT-TC-027,UT-TS-09,Admin account exists and test data is ready,Login: admin@123 / Pass@123; qa.reject@test.com,"1. Log in as admin
+2. Open Drivers
+3. Find qa.reject@test.com
+4. Click Reject
+5. Check the status and buttons",System asks for confirmation or allows undo,Driver was rejected immediately without confirmation. The Approve button was still available,Partial,"Can be reversed, but there is no confirmation"
+UT-TC-028,UT-TS-09,Admin account exists and test data is ready,Login: admin@123 / Pass@123; QA Route,"1. Log in as admin
+2. Open Routes
+3. Click Edit & Approve
+4. Check the form and stops
+5. Click Cancel
+6. Open it again
+7. Click Approve",Admin can check the route stops before approving. Edit and Cancel are clear,"Edit, Cancel and Approve worked, but stops were not shown",Fail,Admin cannot check stops before approval
+UT-TC-029,UT-TS-10,Admin account exists and test data is ready,"Login: admin@123 / Pass@123; 1 delayed trip, 0 cancelled","1. Log in as admin
+2. Open the dashboard
+3. Read the Delayed Today and Cancelled Today cards",Admin reads the correct numbers within 20 seconds,"Delayed Today: 1, Cancelled Today: 0",Pass,Time was not measured with a real user
+UT-TC-030,UT-TS-11,System is running and test data is ready,Mobile 390 x 844,"1. Open the home page on a phone size screen
+2. Open the menu
+3. Tap Register
+4. Look for Bus Driver",Driver option is easy to find without hovering,Register page has a Bus Driver button and no hover is needed,Pass,The page opens as Passenger by default
+UT-TC-031,UT-TS-11,System is running and test data is ready,Login: kamal@123 / Pass@123; Mobile 390 x 844; gf64789,"1. Open the system on a phone size screen
+2. Log in as passenger
+3. Search Mawanella to Kegalle
+4. Select bus gf64789 and Kegalle
+5. Click Track This Bus
+6. Swipe sideways",No sideways scrolling. Buttons are easy to tap. The map does not block scrolling,Page width grew from 390 px to 445 px after selecting the bus,Fail,

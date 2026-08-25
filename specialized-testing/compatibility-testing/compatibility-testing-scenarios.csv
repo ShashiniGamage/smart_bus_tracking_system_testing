@@ -1,0 +1,21 @@
+Scenario ID,Module,Scenario Type,Test Scenario,Expected Result,Priority
+CTS-001,Operating System,Compatibility,Verify application compatibility on Windows operating system,Application functions correctly on Windows without compatibility issues,High
+CTS-002,Operating System,Compatibility,Verify application compatibility on Android operating system,Application functions correctly on Android devices,High
+CTS-003,Browser,Compatibility,Verify application compatibility with Google Chrome,Application displays and functions correctly in Google Chrome,High
+CTS-004,Browser,Compatibility,Verify application compatibility with Mozilla Firefox,Application displays and functions correctly in Mozilla Firefox,High
+CTS-005,Browser,Compatibility,Verify application compatibility with Microsoft Edge,Application displays and functions correctly in Microsoft Edge,High
+CTS-006,Device,Compatibility,Verify application compatibility on desktop computers,All application features function correctly on desktop computers,High
+CTS-007,Device,Compatibility,Verify application compatibility on laptop devices,Application displays and functions correctly on laptop devices,High
+CTS-008,Device,Compatibility,Verify application compatibility on mobile devices,Application functions correctly on mobile devices without device-specific issues,High
+CTS-009,Device,Compatibility,Verify application compatibility on tablet devices,Application functions correctly on tablet devices,Medium
+CTS-010,Screen Resolution,Compatibility,Verify application compatibility with different screen resolutions,Application content remains accessible and readable at different screen resolutions,High
+CTS-011,UI Components,Compatibility,Verify UI components consistency across supported browsers,UI components display consistently across supported browsers,High
+CTS-012,Navigation,Compatibility,Verify navigation functionality across supported browsers,All navigation links and menus function correctly across supported browsers,High
+CTS-013,Forms,Compatibility,Verify form input and submission compatibility across supported browsers,Forms accept valid inputs and submit correctly across supported browsers,High
+CTS-014,Map,Compatibility,Verify live map compatibility across supported browsers and devices,Map loads and map interactions function correctly,High
+CTS-015,GPS Tracking,Compatibility,Verify GPS tracking compatibility on supported mobile browsers,GPS location updates function correctly when location permission is granted,High
+CTS-016,Notifications,Compatibility,Verify notification compatibility across supported browsers,Application notifications are displayed correctly on supported browsers,Medium
+CTS-017,Authentication,Compatibility,Verify login functionality compatibility across supported browsers,Users can log in and access their authorized dashboards correctly,High
+CTS-018,Layout,Compatibility,Verify page layout consistency across supported operating systems,Page layout remains usable without OS-specific display issues,High
+CTS-019,Fonts,Compatibility,Verify text and font rendering compatibility across supported browsers,Text is readable and fonts render correctly,Medium
+CTS-020,Performance,Compatibility,Verify application loading compatibility across supported devices,Application pages load without device-specific loading issues,Medium

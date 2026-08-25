@@ -1,0 +1,27 @@
+﻿Bug ID,Test Case ID,Title,Module,Type,Steps to Reproduce,Expected Result,Actual Result,Severity,Priority,Status,Environment,Screenshot,Remarks
+UT-BUG-01,"UT-TC-003, UT-TC-004",Only 8-character passwords are accepted and the rule is not shown first,Registration,Defect,"1. Open /register
+2. Enter valid details
+3. Enter password Pass@12345
+4. Click Register",Passwords with 8 or more characters are accepted (FR-001) and the rule is shown before submitting,"""Password must be exactly 8 characters"" appears only after submitting",High,High,Open,Local setup; Chromium desktop 1366x900,,
+UT-BUG-02,UT-TC-006,"Very long name shows ""Server error"" during registration",Registration,Defect,"1. Open /register
+2. Enter a name with 150 characters
+3. Fill the other fields
+4. Click Register",A clear message about the name field,"""Server error"" is shown",Medium,Medium,Open,Local setup; Chromium desktop 1366x900,screenshots-usability/UT-BUG-02.png,
+UT-BUG-03,UT-TC-009,No forgot password option on the login page,Login,Missing feature,"1. Open /login
+2. Look for a password recovery link",A visible password recovery link,There is no recovery link,Medium,Medium,Open,Local setup; Chromium desktop 1366x900,,
+UT-BUG-04,UT-TC-012,No help for a misspelt town name,Route search,Improvement,"1. Log in as passenger
+2. From: Mawanela, To: Kegalle
+3. Click Search",The message helps the user correct the spelling,"Only ""No buses found for Mawanela → Kegalle"" is shown",Low,Low,Open,Local setup; Chromium desktop 1366x900,,
+UT-BUG-05,UT-TC-019,Bus with capacity 0 can be registered,Driver - My Bus,Defect,"1. Log in as driver
+2. Open My Bus
+3. Enter QA-0001 with capacity 0
+4. Click Register Bus",Capacity 0 is rejected with a clear message,"""Bus registered"" is shown and capacity is empty",High,High,Open,Local setup; Chromium desktop 1366x900,,Related to BUG-BUS-001
+UT-BUG-06,UT-TC-024,Trip ends without confirmation,Driver - Trips,Usability,"1. Start a trip
+2. Click End Trip",Confirmation is asked before ending the trip,Trip ends immediately,High,High,Open,Local setup; Chromium desktop 1366x900,,
+UT-BUG-08,UT-TC-028,Admin cannot see route stops before approving,Admin - Routes,Usability,"1. Log in as admin
+2. Open Routes
+3. Click Edit & Approve",Stops are shown for checking,"Only route name, From, To and note are shown",Medium,Medium,Open,Local setup; Chromium desktop 1366x900,,
+UT-BUG-09,UT-TC-031,Mobile page scrolls sideways after selecting a bus,Passenger dashboard (mobile),Defect,"1. Open on a 390 x 844 screen
+2. Log in as passenger
+3. Search Mawanella to Kegalle
+4. Select the bus",The page fits the screen width,Page width grows to 445 px on a 390 px screen,Medium,High,Open,Local setup; Chromium mobile emulation 390x844,,Tested with mobile emulation

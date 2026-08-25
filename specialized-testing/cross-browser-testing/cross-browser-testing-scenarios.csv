@@ -1,0 +1,21 @@
+Scenario ID,Module,Scenario Type,Test Scenario,Expected Result,Priority
+CBTS-001,Browser Compatibility,Cross Browser,Verify application functionality in Google Chrome,Application functions correctly in Google Chrome,High
+CBTS-002,Browser Compatibility,Cross Browser,Verify application functionality in Mozilla Firefox,Application functions correctly in Mozilla Firefox,High
+CBTS-003,Browser Compatibility,Cross Browser,Verify application functionality in Microsoft Edge,Application functions correctly in Microsoft Edge,High
+CBTS-004,User Interface,Cross Browser,Verify UI consistency across browsers,UI elements display consistently across browsers,High
+CBTS-005,Navigation,Cross Browser,Verify navigation functionality across browsers,Navigation links function correctly across browsers,High
+CBTS-006,Authentication,Cross Browser,Verify login and logout functionality across browsers,Authentication functions correctly across browsers,High
+CBTS-007,Forms,Cross Browser,Verify form validation across browsers,Form validation works correctly across browsers,High
+CBTS-008,Passenger Module,Cross Browser,Verify passenger dashboard functionality across browsers,Passenger dashboard functions correctly across browsers,High
+CBTS-009,Driver Module,Cross Browser,Verify driver dashboard functionality across browsers,Driver dashboard functions correctly across browsers,High
+CBTS-010,Admin Module,Cross Browser,Verify admin dashboard functionality across browsers,Admin dashboard functions correctly across browsers,High
+CBTS-011,Live Tracking,Cross Browser,Verify live map functionality across browsers,Live map displays and functions correctly across browsers,High
+CBTS-012,GPS Tracking,Cross Browser,Verify GPS location updates across browsers,GPS location updates correctly across supported browsers,High
+CBTS-013,Notifications,Cross Browser,Verify notification functionality across browsers,Notifications are displayed correctly across browsers,High
+CBTS-014,Route Management,Cross Browser,Verify route search functionality across browsers,Route search functions correctly across browsers,High
+CBTS-015,Trip Management,Cross Browser,Verify trip management functionality across browsers,Trip management functions correctly across browsers,High
+CBTS-016,Responsive UI,Cross Browser,Verify responsive layout across browsers,Application layout adapts correctly across browsers,High
+CBTS-017,Fonts and Text,Cross Browser,Verify font and text rendering across browsers,Fonts and text display correctly across browsers,Medium
+CBTS-018,Application Loading,Cross Browser,Verify application loading across browsers,Application loads successfully across browsers,High
+CBTS-019,Error Handling,Cross Browser,Verify error messages across browsers,Error messages display correctly across browsers,Medium
+CBTS-020,Regression,Cross Browser,Verify critical application workflows across browsers,Critical workflows function correctly across browsers,High
